@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Victor Hugo · Currículo · Editor de Vídeo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#2a0b80;--text:#1d1b22;--muted:#5d5a66;--line:#e3dccd;--paper:#fbf8f2}
+  html{background:#e9e5dd}
+  body{font-family:Inter,Arial,sans-serif;color:var(--text);font-size:9.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:296mm;overflow:hidden;margin:0 auto;background:var(--paper);padding:14mm 16mm 20mm;position:relative}
+  @media screen{.page{margin:24px auto;box-shadow:0 10px 40px rgba(0,0,0,.18)}}
+  @media print{html{background:none}}
+
+  header{display:grid;grid-template-columns:1fr auto;gap:10mm;align-items:start;padding-bottom:5.5mm;border-bottom:1.5px solid var(--ink)}
+  h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:38pt;line-height:.95;color:var(--ink);letter-spacing:-.01em}
+  .role{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:17pt;color:var(--text);margin-top:2mm}
+  .contacts{margin-top:4mm;display:flex;flex-wrap:wrap;gap:1.5mm 5mm;font-size:9pt;color:var(--muted)}
+  .contacts a{color:var(--text);text-decoration:none}
+  .contacts b{color:var(--ink);font-weight:600}
+
+  /* selo com QR */
+  .stamp{--r:2.2mm;--s:6mm;width:38mm;background:#fff;padding:5mm 4.5mm 3.5mm;transform:rotate(3deg);text-align:center;
+    -webkit-mask:radial-gradient(circle var(--r) at 50% 50%,#0000 96%,#000) calc(var(--s) / -2) calc(var(--s) / -2) / var(--s) var(--s) round,linear-gradient(#000 0 0) center / calc(100% - var(--s)) calc(100% - var(--s)) no-repeat;
+            mask:radial-gradient(circle var(--r) at 50% 50%,#0000 96%,#000) calc(var(--s) / -2) calc(var(--s) / -2) / var(--s) var(--s) round,linear-gradient(#000 0 0) center / calc(100% - var(--s)) calc(100% - var(--s)) no-repeat}
+  .stamp-in{border:1.2px solid var(--ink);padding:2.5mm 2mm 1.8mm}
+  .stamp svg{display:block;width:100%}
+  .stamp small{display:block;font-family:"Instrument Serif",Georgia,serif;font-size:8pt;letter-spacing:.14em;color:var(--ink);margin-top:1.8mm;line-height:1.2}
+  .stamp-wrap{filter:drop-shadow(0 1.5mm 2mm rgba(42,11,128,.18))}
+
+  main{display:grid;grid-template-columns:1fr 54mm;gap:10mm;margin-top:6mm}
+  h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:15pt;color:var(--ink);letter-spacing:.02em;margin-bottom:2.5mm;display:flex;align-items:center;gap:3mm}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  section+section{margin-top:5mm}
+  p{color:var(--text)}
+  .job-head{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
+  .job-head h3{font-size:11pt;font-weight:600}
+  .job-head span{font-size:9pt;color:var(--muted);white-space:nowrap}
+  .company{color:var(--ink);font-weight:500;font-size:9.5pt;margin-bottom:2mm}
+  ul{padding-left:4.5mm}
+  li{margin-bottom:.9mm}
+  li::marker{color:var(--ink)}
+  .highlight{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:3mm}
+  .highlight div{border:1px solid var(--line);background:#fff;padding:2.4mm 3mm;border-radius:2mm;line-height:1.3}
+  .highlight b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:18pt;line-height:1;color:var(--ink);margin-bottom:1mm}
+  .highlight span{font-size:8.5pt;color:var(--muted)}
+  .projects li b{font-weight:600}
+
+  aside section+section{margin-top:6mm}
+  .tags{display:flex;flex-wrap:wrap;gap:1.8mm}
+  .tags span{border:1px solid var(--ink);color:var(--ink);border-radius:99px;padding:.6mm 2.6mm;font-size:8.5pt}
+  .list div{display:flex;justify-content:space-between;font-size:9.5pt;padding:1.2mm 0;border-bottom:1px dashed var(--line)}
+  .list div span:last-child{color:var(--muted)}
+  .edu b{display:block;font-weight:600}
+  .edu span{color:var(--muted);font-size:9pt}
+
+  footer{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2.5mm}
+  footer b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Victor Hugo</h1>
+      <div class="role">Editor de Vídeo</div>
+      <div class="contacts">
+        <span><b>Local</b> Pernambuco · aceito trabalho remoto</span>
+        <span><b>WhatsApp</b> <a href="https://wa.me/5581983173258">(81) 98317-3258</a></span>
+        <span><b>E-mail</b> <a href="mailto:victorhugomsilva9@gmail.com">victorhugomsilva9@gmail.com</a></span>
+        <span><b>Portfólio</b> <a href="https://vhugo-z.github.io">vhugo-z.github.io</a></span>
+      </div>
+    </div>
+    <a class="stamp-wrap" href="https://vhugo-z.github.io" aria-label="Abrir portfólio">
+      <div class="stamp"><div class="stamp-in">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" shape-rendering="crispEdges"><path stroke="#2a0b80" d="M0 0.5h7m4 0h1m1 0h1m2 0h1m1 0h7M0 1.5h1m5 0h1m2 0h4m2 0h2m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h4m1 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m1 0h2m2 0h2m2 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h3m3 0h1M0 8.5h1m1 0h5m3 0h1m2 0h2m3 0h5M3 9.5h2m2 0h2m3 0h2m5 0h1m3 0h1M0 10.5h1m2 0h5m2 0h1m4 0h1m4 0h2m1 0h2M0 11.5h2m2 0h2m2 0h1m1 0h1m1 0h1m5 0h2m4 0h1M3 12.5h4m1 0h1m1 0h5m1 0h5m1 0h3M0 13.5h1m1 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1M0 14.5h1m1 0h1m2 0h4m1 0h3m1 0h8m1 0h2M0 15.5h1m2 0h1m1 0h1m2 0h1m2 0h1m2 0h7m3 0h1M0 16.5h1m2 0h2m1 0h3m2 0h4m1 0h5m1 0h1M8 17.5h1m3 0h1m2 0h2m3 0h2M0 18.5h7m6 0h1m2 0h1m1 0h1m1 0h1m1 0h3M0 19.5h1m5 0h1m1 0h1m1 0h2m3 0h2m3 0h2m1 0h2M0 20.5h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h6m1 0h1M0 21.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h3m1 0h5M0 22.5h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m4 0h2m1 0h1M0 23.5h1m5 0h1m2 0h2m1 0h1m2 0h7m2 0h1M0 24.5h7m1 0h7m2 0h1m1 0h6"/></svg>
+        <small>VEJA MEU<br>PORTFÓLIO</small>
+      </div></div>
+    </a>
+  </header>
+
+  <main>
+    <div>
+      <section>
+        <h2>Resumo</h2>
+        <p>Editor de vídeo profissional desde 2024, com experiência em alto volume: já cheguei a editar mais de 100 vídeos em um mês, inclusive para grandes criadores de conteúdo. Edito Reels, anúncios de tráfego, lançamentos, vídeos de evento e YouTube, cuidando do corte, do ritmo, da cor, dos letterings animados e do sound design, sempre com foco em prender a atenção nos primeiros segundos.</p>
+        <div class="highlight">
+          <div><b>100+</b><span>vídeos editados em um mês</span></div>
+          <div><b>2 anos</b><span>de edição profissional</span></div>
+          <div><b>9:16 · 16:9</b><span>Reels, anúncios e YouTube</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Experiência</h2>
+        <div class="job-head"><h3>Editor de Vídeo</h3><span>out/2024 – dez/2026</span></div>
+        <div class="company">Já Editei</div>
+        <ul>
+          <li>Edição de vídeos em alto volume, chegando a mais de 100 vídeos entregues em um mês.</li>
+          <li>Edição para grandes criadores de conteúdo, como Nathalia Beauty, Tio Huli, Flopi e Olucasbacca.</li>
+          <li>Edição completa dos vídeos: corte, ritmo, correção de cor, legendas animadas, motion e sound design.</li>
+        </ul>
+      </section>
+
+      <section class="projects">
+        <h2>Projetos em destaque</h2>
+        <ul>
+          <li><b>ORBE · Construção Integrada</b>: Reels institucionais com motion gráfico e entrevista com as sócias.</li>
+          <li><b>Mãe Nutrida</b>: manifesto da marca, trailer, aftermovie e anúncios de evento.</li>
+          <li><b>Gabriela Borin Arquitetura</b>: Reels de arquitetura e interiores com cards de projeto.</li>
+          <li><b>Posicione-se</b>: talking head de mentoria com letterings e inserts.</li>
+          <li>Anúncios de tráfego, storytelling de marketing e vlog de viagem para YouTube.</li>
+        </ul>
+        <p style="margin-top:2mm;font-size:9pt;color:var(--muted)">Todos os vídeos estão em <a href="https://vhugo-z.github.io" style="color:var(--ink)">vhugo-z.github.io</a></p>
+      </section>
+    </div>
+
+    <aside>
+      <section>
+        <h2>Ferramentas</h2>
+        <div class="tags"><span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Canva</span></div>
+      </section>
+      <section>
+        <h2>Habilidades</h2>
+        <div class="tags"><span>Motion design</span><span>Color grading</span><span>Sound design</span><span>Legendas animadas</span><span>Anúncios de tráfego</span><span>Reels e TikTok</span><span>YouTube</span></div>
+      </section>
+      <section>
+        <h2>Formação</h2>
+        <div class="edu"><b>Jogos Digitais</b><span>Graduação</span></div>
+      </section>
+      <section>
+        <h2>Idiomas</h2>
+        <div class="list">
+          <div><span>Português</span><span>Nativo</span></div>
+          <div><span>Inglês</span><span>Intermediário</span></div>
+        </div>
+      </section>
+      <section>
+        <h2>Trabalho</h2>
+        <div class="list">
+          <div><span>Remoto</span><span>Sim</span></div>
+          <div><span>Base</span><span>Pernambuco</span></div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer><span>Victor Hugo · <b>Editor de Vídeo</b></span><span>Portfólio com todos os vídeos: vhugo-z.github.io</span></footer>
+</div>
+</body>
+</html>
