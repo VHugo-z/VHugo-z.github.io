@@ -56,9 +56,12 @@
 
   footer{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2.5mm}
   footer b{color:var(--ink);font-weight:600}
+  .troca{position:fixed;top:14px;right:16px;font:600 12px/1 Inter,sans-serif;letter-spacing:.06em;background:#2a0b80;color:#fff;text-decoration:none;padding:9px 12px;border-radius:6px;z-index:9}
+  @media print{.troca{display:none}}
 </style>
 </head>
 <body>
+<a class="troca" href="en/">English version →</a>
 <div class="page">
   <header>
     <div>

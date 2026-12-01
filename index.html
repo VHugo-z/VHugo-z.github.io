@@ -28,6 +28,11 @@
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
   .logo{font-weight:600;letter-spacing:.02em}
   .logo span{color:var(--accent-text)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-left:18px}
+  .lang button{background:none;border:0;color:var(--muted);font:600 12px/1 Inter,sans-serif;letter-spacing:.08em;padding:8px 10px;cursor:pointer;transition:.15s}
+  .lang button:hover{color:var(--text)}
+  .lang button.on{background:var(--accent);color:#fff}
+  nav ul{margin-left:auto}
   nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
   nav ul a:hover{color:var(--text)}
 
@@ -152,22 +157,23 @@
 
 <nav><div class="wrap">
   <a href="#" class="logo">Zeff<span>.</span></a>
-  <ul><li><a href="#trabalhos">Trabalhos</a></li><li><a href="#sobre">Sobre</a></li><li><a href="curriculo/" target="_blank">Currículo</a></li><li><a href="#contato">Contato</a></li></ul>
+  <ul><li><a href="#trabalhos" data-i18n="nav_work">Trabalhos</a></li><li><a href="#sobre" data-i18n="nav_about">Sobre</a></li><li><a href="curriculo/" target="_blank" data-i18n="nav_cv" data-href-pt="curriculo/" data-href-en="curriculo/en/">Currículo</a></li><li><a href="#contato" data-i18n="nav_contact">Contato</a></li></ul>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="pt">PT</button><button data-lang="en">EN</button></div>
 </div></nav>
 
 <header class="wrap">
   <div>
-  <h1>Edição que <em>prende</em> no primeiro segundo.</h1>
-  <p class="lead">Olá! Me chamo Victor Hugo e eu sou editor de vídeos! Faço Reels, anúncios de tráfego, lançamentos, vídeos de evento e YouTube, com ritmo, motion e acabamento de cinema.</p>
+  <h1 data-i18n="h1">Edição que <em>prende</em> no primeiro segundo.</h1>
+  <p class="lead" data-i18n="lead">Olá! Me chamo Victor Hugo e eu sou editor de vídeos! Faço Reels, anúncios de tráfego, lançamentos, vídeos de evento e YouTube, com ritmo, motion e acabamento de cinema.</p>
   <div class="cta">
-    <a href="#trabalhos" class="btn primary">Ver trabalhos ↓</a>
-    <a href="#contato" class="btn">Falar comigo</a>
-    <a href="curriculo/Curriculo-Victor-Hugo.pdf" class="btn" download>Baixar currículo ↓</a>
+    <a href="#trabalhos" class="btn primary" data-i18n="btn_work">Ver trabalhos ↓</a>
+    <a href="#contato" class="btn" data-i18n="btn_talk">Falar comigo</a>
+    <a href="curriculo/Curriculo-Victor-Hugo.pdf" class="btn" download data-i18n="btn_cv" data-href-pt="curriculo/Curriculo-Victor-Hugo.pdf" data-href-en="curriculo/en/Resume-Victor-Hugo.pdf">Baixar currículo ↓</a>
   </div>
   <div class="stats">
-    <div><b>13</b><span>projetos em destaque</span></div>
-    <div><b>9:16 · 16:9</b><span>Reels, anúncios e YouTube</span></div>
-    <div><b>Motion</b><span>letterings, legendas e cor</span></div>
+    <div><b>13</b><span data-i18n="st1">projetos em destaque</span></div>
+    <div><b>9:16 · 16:9</b><span data-i18n="st2">Reels, anúncios e YouTube</span></div>
+    <div><b>Motion</b><span data-i18n="st3">letterings, legendas e cor</span></div>
   </div>
   </div>
   <div class="face"><div class="holder"><div class="stamp-wrap">
@@ -183,7 +189,7 @@
       <rect x="8" y="8" width="284" height="364" fill="none" stroke="#2a0b80" stroke-width="1"/>
       <ellipse cx="150" cy="190" rx="132" ry="146" fill="url(#cross)"/>
       <ellipse cx="150" cy="190" rx="112" ry="124" fill="#f1e9d8" stroke="#2a0b80" stroke-width="2.5"/>
-      <text font-family="Instrument Serif,serif" font-size="15.5" letter-spacing="2.4" fill="#2a0b80"><textPath href="#ring" startOffset="0">ZEFF ✦ EDITOR DE VÍDEO ✦ CORTE ✦ COR ✦ MOTION ✦ SOM ✦ PORTFÓLIO ✦</textPath></text>
+      <text font-family="Instrument Serif,serif" font-size="15.5" letter-spacing="2.4" fill="#2a0b80"><textPath href="#ring" startOffset="0" data-i18n="ring">ZEFF ✦ EDITOR DE VÍDEO ✦ CORTE ✦ COR ✦ MOTION ✦ SOM ✦ PORTFÓLIO ✦</textPath></text>
       <ellipse cx="150" cy="190" rx="98" ry="110" fill="#f1e9d8" stroke="#2a0b80" stroke-width="1.5"/>
       <g clip-path="url(#oval)" stroke="#2a0b80" stroke-width=".6" opacity=".22">
         <path d="M150 190 L150 70 M150 190 L210 86 M150 190 L250 140 M150 190 L262 200 M150 190 L240 262 M150 190 L60 262 M150 190 L38 200 M150 190 L50 140 M150 190 L90 86"/>
@@ -192,10 +198,10 @@
       <path d="M214 112 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="#2a0b80"/>
       <g font-family="Instrument Serif,serif" fill="#2a0b80">
         <rect x="16" y="16" width="268" height="30" fill="#f1e9d8" stroke="#2a0b80" stroke-width="1.5"/>
-        <text x="150" y="38" text-anchor="middle" font-size="20" letter-spacing="6">CORREIO DO ZEFF</text>
+        <text x="150" y="38" text-anchor="middle" font-size="20" letter-spacing="6" data-i18n="post">CORREIO DO ZEFF</text>
         <rect x="16" y="334" width="268" height="32" fill="#f1e9d8" stroke="#2a0b80" stroke-width="1.5"/>
-        <text x="62" y="357" text-anchor="middle" font-size="16" letter-spacing="2">QUADROS</text>
-        <text x="240" y="357" text-anchor="middle" font-size="16" letter-spacing="2">P/ SEG</text>
+        <text x="62" y="357" text-anchor="middle" font-size="16" letter-spacing="2" data-i18n="frames">QUADROS</text>
+        <text x="240" y="357" text-anchor="middle" font-size="16" letter-spacing="2" data-i18n="persec">P/ SEG</text>
         <circle cx="150" cy="350" r="26" fill="#f1e9d8" stroke="#2a0b80" stroke-width="2"/>
         <circle cx="150" cy="350" r="21" fill="none" stroke="#2a0b80" stroke-width=".8"/>
         <text x="150" y="362" text-anchor="middle" font-size="32" font-style="italic">24</text>
@@ -212,19 +218,19 @@
         <path d="M160 112 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
       </g>
       <g fill="#a48bff" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle">
-        <text font-size="11" letter-spacing="2.5"><textPath href="#pm-top-pf" startOffset="50%">EDIÇÃO</textPath></text>
-        <text font-size="11" letter-spacing="2.5" dy="9"><textPath href="#pm-bot-pf" startOffset="50%">PORTFÓLIO ✦ 2026</textPath></text>
-        <text x="90" y="86" font-size="14" letter-spacing="1">ENTREGUE</text>
+        <text font-size="11" letter-spacing="2.5"><textPath href="#pm-top-pf" startOffset="50%" data-i18n="pm1">EDIÇÃO</textPath></text>
+        <text font-size="11" letter-spacing="2.5" dy="9"><textPath href="#pm-bot-pf" startOffset="50%" data-i18n="pm2">PORTFÓLIO ✦ 2026</textPath></text>
+        <text x="90" y="86" font-size="14" letter-spacing="1" data-i18n="pm3">ENTREGUE</text>
       </g>
     </svg>
   </div>
-    <div class="avail" aria-label="Disponível para novos projetos"><div><i></i><span>Disponível<b>para novos projetos</b></span></div></div>
+    <div class="avail" aria-label="Disponível para novos projetos"><div><i></i><span data-i18n="avail">Disponível<b>para novos projetos</b></span></div></div>
   </div></div>
 </header>
 
 <section id="trabalhos"><div class="wrap">
   <div class="head">
-    <h2>Trabalhos</h2>
+    <h2 data-i18n="h_work">Trabalhos</h2>
     <div class="filters" id="filters"></div>
   </div>
   <div class="grid" id="grid"></div>
@@ -232,15 +238,15 @@
 
 <section id="sobre"><div class="wrap about">
   <div class="about-side">
-    <h2>Sobre mim</h2>
-    <div class="perf mini since" style="--rot:-5deg"><svg viewBox="0 0 80 96"><rect x="1" y="1" width="78" height="94" fill="url(#hatch2)" stroke="#2a0b80" stroke-width="2"/><rect x="10" y="14" width="60" height="58" fill="#f1e9d8" stroke="#2a0b80"/><text x="40" y="38" text-anchor="middle" font-family="Instrument Serif,serif" font-size="11" letter-spacing="2" fill="#2a0b80">DESDE</text><text x="40" y="62" text-anchor="middle" font-family="Instrument Serif,serif" font-size="24" fill="#2a0b80">2024</text><text x="40" y="10.5" text-anchor="middle" font-family="Instrument Serif,serif" font-size="8.5" letter-spacing="1.5" fill="#2a0b80">EDITANDO</text><text x="40" y="86" text-anchor="middle" font-family="Instrument Serif,serif" font-size="9" letter-spacing="1.5" fill="#2a0b80">PROFISSIONAL</text></svg></div>
+    <h2 data-i18n="h_about">Sobre mim</h2>
+    <div class="perf mini since" style="--rot:-5deg"><svg viewBox="0 0 80 96"><rect x="1" y="1" width="78" height="94" fill="url(#hatch2)" stroke="#2a0b80" stroke-width="2"/><rect x="10" y="14" width="60" height="58" fill="#f1e9d8" stroke="#2a0b80"/><text x="40" y="38" text-anchor="middle" font-family="Instrument Serif,serif" font-size="11" letter-spacing="2" fill="#2a0b80" data-i18n="since">DESDE</text><text x="40" y="62" text-anchor="middle" font-family="Instrument Serif,serif" font-size="24" fill="#2a0b80">2024</text><text x="40" y="10.5" text-anchor="middle" font-family="Instrument Serif,serif" font-size="8.5" letter-spacing="1.5" fill="#2a0b80" data-i18n="editing">EDITANDO</text><text x="40" y="86" text-anchor="middle" font-family="Instrument Serif,serif" font-size="9" letter-spacing="1.5" fill="#2a0b80" data-i18n="pro">PROFISSIONAL</text></svg></div>
   </div>
   <div>
-    <p>Edito vídeos profissionalmente desde 2024. Nesse tempo, trabalhei com marcas, especialistas e infoprodutores de nichos bem diferentes: arquitetura e construção, saúde e nutrição, fitness, carreira e eventos. Cada cliente tem a sua cara, e eu adapto o estilo da edição a ela sem perder a identidade da marca.</p>
-    <p>No dia a dia, faço de tudo um pouco: talking head com legenda e motion, anúncio de tráfego com várias versões de gancho, vídeo de lançamento, aftermovie de evento e vídeo para YouTube, tanto no vertical quanto no horizontal.</p>
-    <p>Na edição, cuido do corte, do ritmo, da cor, dos letterings animados e do sound design. O objetivo é sempre o mesmo: prender a atenção nos primeiros segundos e fazer a mensagem chegar do jeito certo.</p>
+    <p data-i18n="ab1">Edito vídeos profissionalmente desde 2024. Nesse tempo, trabalhei com marcas, especialistas e infoprodutores de nichos bem diferentes: arquitetura e construção, saúde e nutrição, fitness, carreira e eventos. Cada cliente tem a sua cara, e eu adapto o estilo da edição a ela sem perder a identidade da marca.</p>
+    <p data-i18n="ab2">No dia a dia, faço de tudo um pouco: talking head com legenda e motion, anúncio de tráfego com várias versões de gancho, vídeo de lançamento, aftermovie de evento e vídeo para YouTube, tanto no vertical quanto no horizontal.</p>
+    <p data-i18n="ab3">Na edição, cuido do corte, do ritmo, da cor, dos letterings animados e do sound design. O objetivo é sempre o mesmo: prender a atenção nos primeiros segundos e fazer a mensagem chegar do jeito certo.</p>
     <div class="skills">
-      <span>Premiere Pro</span><span>After Effects</span><span>Motion design</span><span>Color grading</span><span>Sound design</span><span>Legendas animadas</span>
+      <span>Premiere Pro</span><span>After Effects</span><span>Motion design</span><span>Color grading</span><span>Sound design</span><span data-i18n="sk_cap">Legendas animadas</span>
     </div>
   </div>
 </div></section>
@@ -255,28 +261,28 @@
         <path d="M160 112 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
       </g>
       <g fill="#a48bff" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle">
-        <text font-size="11" letter-spacing="2.5"><textPath href="#pm-top-pc" startOffset="50%">ENVIADO DO</textPath></text>
-        <text font-size="11" letter-spacing="2.5" dy="9"><textPath href="#pm-bot-pc" startOffset="50%">PARA VOCÊ ✦</textPath></text>
-        <text x="90" y="86" font-size="14" letter-spacing="1">BRASIL</text>
+        <text font-size="11" letter-spacing="2.5"><textPath href="#pm-top-pc" startOffset="50%" data-i18n="pc1">ENVIADO DO</textPath></text>
+        <text font-size="11" letter-spacing="2.5" dy="9"><textPath href="#pm-bot-pc" startOffset="50%" data-i18n="pc2">PARA VOCÊ ✦</textPath></text>
+        <text x="90" y="86" font-size="14" letter-spacing="1" data-i18n="pc3">BRASIL</text>
       </g>
     </svg><div class="wrap">
   <svg width="0" height="0" style="position:absolute"><defs><pattern id="hatch2" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 1.5h3" stroke="#2a0b80" stroke-width=".6" opacity=".5"/></pattern></defs></svg>
   <div class="mini-stamps">
     <div class="perf mini" style="--rot:-6deg"><svg viewBox="0 0 80 96"><rect x="1" y="1" width="78" height="94" fill="url(#hatch2)" stroke="#2a0b80" stroke-width="2"/><rect x="10" y="14" width="60" height="58" fill="#f1e9d8" stroke="#2a0b80"/><text x="40" y="52" text-anchor="middle" font-family="Instrument Serif,serif" font-size="28" fill="#2a0b80">9:16</text><text x="40" y="10.5" text-anchor="middle" font-family="Instrument Serif,serif" font-size="8.5" letter-spacing="1.5" fill="#2a0b80">REELS</text><text x="40" y="86" text-anchor="middle" font-family="Instrument Serif,serif" font-size="9" letter-spacing="1.5" fill="#2a0b80">VERTICAL</text></svg></div>
     <div class="perf mini" style="--rot:4deg"><svg viewBox="0 0 80 96"><rect x="1" y="1" width="78" height="94" fill="url(#hatch2)" stroke="#2a0b80" stroke-width="2"/><rect x="10" y="14" width="60" height="58" fill="#f1e9d8" stroke="#2a0b80"/><text x="40" y="52" text-anchor="middle" font-family="Instrument Serif,serif" font-size="28" fill="#2a0b80">16:9</text><text x="40" y="10.5" text-anchor="middle" font-family="Instrument Serif,serif" font-size="8.5" letter-spacing="1.5" fill="#2a0b80">YOUTUBE</text><text x="40" y="86" text-anchor="middle" font-family="Instrument Serif,serif" font-size="9" letter-spacing="1.5" fill="#2a0b80">HORIZONTAL</text></svg></div>
-    <div class="perf mini" style="--rot:-2deg"><svg viewBox="0 0 80 96"><rect x="1" y="1" width="78" height="94" fill="url(#hatch2)" stroke="#2a0b80" stroke-width="2"/><rect x="10" y="14" width="60" height="58" fill="#f1e9d8" stroke="#2a0b80"/><text x="40" y="52" text-anchor="middle" font-family="Instrument Serif,serif" font-size="28" fill="#2a0b80">Ads</text><text x="40" y="10.5" text-anchor="middle" font-family="Instrument Serif,serif" font-size="8.5" letter-spacing="1.5" fill="#2a0b80">ANÚNCIOS</text><text x="40" y="86" text-anchor="middle" font-family="Instrument Serif,serif" font-size="9" letter-spacing="1.5" fill="#2a0b80">TRÁFEGO</text></svg></div>
+    <div class="perf mini" style="--rot:-2deg"><svg viewBox="0 0 80 96"><rect x="1" y="1" width="78" height="94" fill="url(#hatch2)" stroke="#2a0b80" stroke-width="2"/><rect x="10" y="14" width="60" height="58" fill="#f1e9d8" stroke="#2a0b80"/><text x="40" y="52" text-anchor="middle" font-family="Instrument Serif,serif" font-size="28" fill="#2a0b80">Ads</text><text x="40" y="10.5" text-anchor="middle" font-family="Instrument Serif,serif" font-size="8.5" letter-spacing="1.5" fill="#2a0b80" data-i18n="ads_t">ANÚNCIOS</text><text x="40" y="86" text-anchor="middle" font-family="Instrument Serif,serif" font-size="9" letter-spacing="1.5" fill="#2a0b80" data-i18n="ads_b">TRÁFEGO</text></svg></div>
   </div>
-  <h2>Bora fazer o <em>próximo</em>?</h2>
-  <p class="lead" style="margin:0 auto 8px">Respondo rápido. Me chama pelo canal que preferir.</p>
-  <p style="color:var(--muted);font-size:14px;margin-top:6px">(81) 98317-3258 · victorhugomsilva9@gmail.com</p>
+  <h2 data-i18n="h_contact">Bora fazer o <em>próximo</em>?</h2>
+  <p class="lead" style="margin:0 auto 8px" data-i18n="ct_lead">Respondo rápido. Me chama pelo canal que preferir.</p>
+  <p style="color:var(--muted);font-size:14px;margin-top:6px" data-i18n="ct_line">(81) 98317-3258 · victorhugomsilva9@gmail.com</p>
   <div class="cta">
     <a class="btn primary" href="https://wa.me/5581983173258" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="btn" href="mailto:victorhugomsilva9@gmail.com">E-mail</a>
-    <a class="btn" href="curriculo/Curriculo-Victor-Hugo.pdf" download>Currículo (PDF)</a>
+    <a class="btn" href="mailto:victorhugomsilva9@gmail.com" data-i18n="ct_mail">E-mail</a>
+    <a class="btn" href="curriculo/Curriculo-Victor-Hugo.pdf" download data-i18n="ct_cv" data-href-pt="curriculo/Curriculo-Victor-Hugo.pdf" data-href-en="curriculo/en/Resume-Victor-Hugo.pdf">Currículo (PDF)</a>
   </div>
 </div></section>
 
-<footer>© <span id="y"></span> Zeff · Editor de Vídeo</footer>
+<footer>© <span id="y"></span> Zeff · <span data-i18n="foot">Editor de Vídeo</span></footer>
 
 <div class="modal" id="modal">
   <button class="x" aria-label="Fechar">×</button>
@@ -287,21 +293,22 @@
 <script>
 /* ====== Para adicionar um vídeo: coloque o .mp4 em /videos, a capa em /capas e copie uma linha abaixo ====== */
 const TRABALHOS = [
-  {id:4,  titulo:"ORBE · O que é a ORBE",           desc:"Institucional com motion gráfico",         cat:"motion",   dur:"1:04", destaque:true},
-  {id:12, titulo:"Storytelling · O case Dove",      desc:"Talking head com textura de arquivo",      cat:"talking",  dur:"1:31", destaque:true},
-  {id:2,  titulo:"Gabriela Borin Arquitetura",      desc:"Reels de arquitetura e interiores",        cat:"talking",  dur:"0:55", destaque:true},
-  {id:1,  titulo:"Posicione-se",                    desc:"Talking head com letterings e inserts",    cat:"talking",  dur:"1:09"},
-  {id:7,  titulo:"Mãe Nutrida · Manifesto",         desc:"Vídeo de marca em 16:9",                   cat:"lancamento", dur:"1:53", destaque:true, wide:true},
-  {id:5,  titulo:"MN Clinic · Lançamento",          desc:"Lançamento de software com motion",        cat:"motion",   dur:"1:10"},
-  {id:3,  titulo:"ORBE · As sócias",                desc:"Entrevista com títulos animados",          cat:"talking",  dur:"2:09"},
-  {id:8,  titulo:"Mãe Nutrida · Imersão",           desc:"Anúncio de evento",                        cat:"anuncios", dur:"2:07"},
-  {id:9,  titulo:"Mãe Nutrida Experience",          desc:"Aftermovie de evento",                     cat:"lancamento", dur:"1:59"},
-  {id:13, titulo:"Vlog de viagem · Lisboa",         desc:"Vídeo para YouTube em 16:9",               cat:"youtube",  dur:"3:52", wide:true},
-  {id:6,  titulo:"Mãe Nutrida · Trailer do evento", desc:"Contagem e chamada para o evento",         cat:"lancamento", dur:"0:36"},
-  {id:10, titulo:"Mãe Nutrida · Ingressos",         desc:"Anúncio de venda de ingressos",            cat:"anuncios", dur:"1:11"},
-  {id:11, titulo:"Bunker · Anúncio",                desc:"Anúncio sem rosto, só texto e motion",     cat:"anuncios", dur:"0:36"},
+  {id:4,  titulo:"ORBE · O que é a ORBE",           desc:"Institucional com motion gráfico",         tituloEn:"ORBE · What is ORBE", descEn:"Corporate video with motion graphics", cat:"motion",   dur:"1:04", destaque:true},
+  {id:12, titulo:"Storytelling · O case Dove",      desc:"Talking head com textura de arquivo",      tituloEn:"Storytelling · The Dove case", descEn:"Talking head with archive textures", cat:"talking",  dur:"1:31", destaque:true},
+  {id:2,  titulo:"Gabriela Borin Arquitetura",      desc:"Reels de arquitetura e interiores",        tituloEn:"Gabriela Borin Architecture", descEn:"Architecture and interior design Reels", cat:"talking",  dur:"0:55", destaque:true},
+  {id:1,  titulo:"Posicione-se",                    desc:"Talking head com letterings e inserts",    tituloEn:"Posicione-se", descEn:"Talking head with lettering and inserts", cat:"talking",  dur:"1:09"},
+  {id:7,  titulo:"Mãe Nutrida · Manifesto",         desc:"Vídeo de marca em 16:9",                   tituloEn:"Mãe Nutrida · Manifesto", descEn:"16:9 brand video", cat:"lancamento", dur:"1:53", destaque:true, wide:true},
+  {id:5,  titulo:"MN Clinic · Lançamento",          desc:"Lançamento de software com motion",        tituloEn:"MN Clinic · Launch", descEn:"Software launch with motion graphics", cat:"motion",   dur:"1:10"},
+  {id:3,  titulo:"ORBE · As sócias",                desc:"Entrevista com títulos animados",          tituloEn:"ORBE · The founders", descEn:"Interview with animated titles", cat:"talking",  dur:"2:09"},
+  {id:8,  titulo:"Mãe Nutrida · Imersão",           desc:"Anúncio de evento",                        tituloEn:"Mãe Nutrida · Immersion", descEn:"Event ad", cat:"anuncios", dur:"2:07"},
+  {id:9,  titulo:"Mãe Nutrida Experience",          desc:"Aftermovie de evento",                     tituloEn:"Mãe Nutrida Experience", descEn:"Event aftermovie", cat:"lancamento", dur:"1:59"},
+  {id:13, titulo:"Vlog de viagem · Lisboa",         desc:"Vídeo para YouTube em 16:9",               tituloEn:"Travel vlog · Lisbon", descEn:"16:9 YouTube video", cat:"youtube",  dur:"3:52", wide:true},
+  {id:6,  titulo:"Mãe Nutrida · Trailer do evento", desc:"Contagem e chamada para o evento",         tituloEn:"Mãe Nutrida · Event trailer", descEn:"Countdown and call to the event", cat:"lancamento", dur:"0:36"},
+  {id:10, titulo:"Mãe Nutrida · Ingressos",         desc:"Anúncio de venda de ingressos",            tituloEn:"Mãe Nutrida · Tickets", descEn:"Ticket sales ad", cat:"anuncios", dur:"1:11"},
+  {id:11, titulo:"Bunker · Anúncio",                desc:"Anúncio sem rosto, só texto e motion",     tituloEn:"Bunker · Ad", descEn:"Faceless ad, text and motion only", cat:"anuncios", dur:"0:36"},
 ];
 const CATS = {todos:"Todos", talking:"Talking head", motion:"Motion", anuncios:"Anúncios", lancamento:"Lançamentos e eventos", youtube:"YouTube"};
+const CATS_EN = {todos:"All", talking:"Talking head", motion:"Motion", anuncios:"Ads", lancamento:"Launches & events", youtube:"YouTube"};
 
 const grid = document.getElementById('grid');
 const playIcon = '<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>';
@@ -312,11 +319,12 @@ TRABALHOS.forEach(t=>{
   el.innerHTML = `<div class="thumb">
       <img src="capas/${t.id}.jpg" alt="${t.titulo}" loading="lazy">
       <video muted loop playsinline preload="none" data-src="videos/${t.id}.mp4"></video>
-      ${t.destaque?'<span class="tag-star perf"><span>Destaque</span></span>':''}
+      ${t.destaque?'<span class="tag-star perf"><span data-i18n="featured">Destaque</span></span>':''}
       <span class="dur">${t.dur}</span>
       <span class="play">${playIcon}</span>
     </div>
     <div class="meta"><h3>${t.titulo}</h3><p>${t.desc}</p></div>`;
+  el._t = t;
   const v = el.querySelector('video');
   const hoverable = matchMedia('(hover:hover)').matches;
   if (hoverable){
@@ -331,7 +339,7 @@ const filters = document.getElementById('filters');
 Object.entries(CATS).forEach(([k,nome])=>{
   if(k!=='todos' && !TRABALHOS.some(t=>t.cat===k)) return;
   const b = document.createElement('button');
-  b.textContent = nome; if(k==='todos') b.classList.add('on');
+  b.textContent = nome; b.dataset.cat = k; if(k==='todos') b.classList.add('on');
   b.onclick = ()=>{
     filters.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
     grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide', k!=='todos' && c.dataset.cat!==k));
@@ -352,7 +360,7 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 const modal = document.getElementById('modal'), player = document.getElementById('player');
 function abrir(t){
   player.src = `videos/${t.id}.mp4`; player.poster = `capas/${t.id}.jpg`;
-  document.getElementById('cap').textContent = `${t.titulo} · ${t.desc}`;
+  document.getElementById('cap').textContent = LANG==='en' ? `${t.tituloEn||t.titulo} · ${t.descEn||t.desc}` : `${t.titulo} · ${t.desc}`;
   modal.classList.add('open'); player.play().catch(()=>{});
 }
 function fechar(){ modal.classList.remove('open'); player.pause(); player.removeAttribute('src'); player.load(); }
@@ -360,6 +368,55 @@ modal.querySelector('.x').onclick = fechar;
 modal.addEventListener('click',e=>{ if(e.target===modal) fechar(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') fechar(); });
 document.getElementById('y').textContent = new Date().getFullYear();
+
+/* ====== Idioma: PT (padrão) | EN ====== */
+const EN_TXT = {
+  nav_work:"Work", nav_about:"About", nav_cv:"Résumé", nav_contact:"Contact",
+  h1:"Editing that <em>hooks</em> in the first second.",
+  lead:"Hi! I'm Victor Hugo, a video editor! I make Reels, paid social ads, launches, event videos and YouTube content, with great pacing, motion graphics and a cinematic finish.",
+  btn_work:"See my work ↓", btn_talk:"Get in touch", btn_cv:"Download résumé ↓",
+  st1:"featured projects", st2:"Reels, ads and YouTube", st3:"lettering, captions and color",
+  ring:"ZEFF ✦ VIDEO EDITOR ✦ CUTS ✦ COLOR ✦ MOTION ✦ SOUND ✦ PORTFOLIO ✦",
+  post:"ZEFF POST OFFICE", frames:"FRAMES", persec:"PER SEC",
+  pm1:"EDIT", pm2:"PORTFOLIO ✦ 2026", pm3:"DELIVERED",
+  avail:"Available<b>for new projects</b>",
+  h_work:"Work", h_about:"About me", since:"SINCE", editing:"EDITING", pro:"PROFESSIONAL",
+  ab1:"I've been editing videos professionally since 2024. In that time, I've worked with brands, experts and digital creators across very different niches: architecture and construction, health and nutrition, fitness, careers and events. Every client has its own look, and I adapt my editing style to it without losing the brand's identity.",
+  ab2:"Day to day, I do a bit of everything: talking heads with captions and motion graphics, paid social ads with multiple hook variations, launch videos, event aftermovies and YouTube videos, both vertical and horizontal.",
+  ab3:"In the edit, I take care of cutting, pacing, color, animated lettering and sound design. The goal is always the same: grab attention in the first seconds and get the message across the right way.",
+  sk_cap:"Animated captions",
+  pc1:"SENT FROM", pc2:"TO YOU ✦", pc3:"BRAZIL", ads_t:"PAID", ads_b:"SOCIAL",
+  h_contact:"Let's make the <em>next</em> one.",
+  ct_lead:"I reply fast. Reach me on whichever channel you prefer.",
+  ct_line:"+55 81 98317-3258 · victorhugomsilva9@gmail.com",
+  ct_mail:"Email", ct_cv:"Résumé (PDF)", foot:"Video Editor", featured:"Featured"
+};
+const PT_TXT = {};
+document.querySelectorAll('[data-i18n]').forEach(e=>{ PT_TXT[e.dataset.i18n] = e.innerHTML; });
+let LANG = 'pt';
+function setLang(l, salvar){
+  LANG = l;
+  const D = l==='en' ? EN_TXT : PT_TXT;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{ const v = D[e.dataset.i18n]; if(v!=null) e.innerHTML = v; });
+  document.querySelectorAll('[data-href-en]').forEach(a=>{ a.href = l==='en' ? a.dataset.hrefEn : a.dataset.hrefPt; });
+  grid.querySelectorAll('.card').forEach(c=>{ const t=c._t; c.querySelector('h3').textContent = l==='en'?(t.tituloEn||t.titulo):t.titulo; c.querySelector('.meta p').textContent = l==='en'?(t.descEn||t.desc):t.desc; c.querySelector('img').alt = c.querySelector('h3').textContent; });
+  filters.querySelectorAll('button').forEach(b=>{ b.textContent = (l==='en'?CATS_EN:CATS)[b.dataset.cat]; });
+  document.documentElement.lang = l==='en' ? 'en' : 'pt-BR';
+  document.title = l==='en' ? 'Zeff · Video Editor' : 'Zeff · Editor de Vídeo';
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on', b.dataset.lang===l));
+  if(salvar){ try{ localStorage.setItem('lang', l); }catch(e){} }
+}
+document.querySelectorAll('.lang button').forEach(b=> b.onclick = ()=>{
+  setLang(b.dataset.lang, true);
+  const u = new URL(location.href); u.searchParams.set('lang', b.dataset.lang); history.replaceState(null,'',u);
+});
+(function(){
+  const q = new URLSearchParams(location.search).get('lang');
+  let salvo = null; try{ salvo = localStorage.getItem('lang'); }catch(e){}
+  const auto = (navigator.language||'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+  setLang((q==='en'||q==='pt') ? q : (salvo || auto), !!q);
+})();
+
 </script>
 </body>
 </html>
