@@ -124,6 +124,14 @@
   .mini svg{display:block;width:100%}
   .about-side{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .since{width:min(100%,250px);margin-top:36px;--r:7px;--s:20px}
+  .foto-wrap{position:relative;width:min(100%,270px);margin-top:36px}
+  .foto-selo{width:100%;margin:0;--r:6px;--s:18px;background:#fffdf6;filter:drop-shadow(0 16px 26px rgba(0,0,0,.55))}
+  .foto-selo:hover{transform:rotate(0) scale(1.03)}
+  .fs-in{border:2.5px solid #2a0b80;padding:8px 8px 7px;background:repeating-linear-gradient(0deg,rgba(42,11,128,.14) 0 1px,transparent 1px 3px)}
+  .fs-in small{display:block;width:max-content;margin:0 auto;background:#fffdf6;padding:0 8px;color:#2a0b80;font:400 13px/1.3 "Instrument Serif",serif;letter-spacing:.22em}
+  .fs-img{margin:7px 0;border:1.5px solid #2a0b80;background:#f1e9d8;padding:5px}
+  .fs-img img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:sepia(.12) contrast(1.04)}
+  .pfoto{position:absolute;width:60%;right:-14%;bottom:16%;transform:rotate(-10deg);opacity:.9;pointer-events:none;filter:drop-shadow(0 0 1px rgba(255,253,246,.6))}
   .contact h2{font-size:clamp(44px,7vw,84px);margin-bottom:16px}
   .contact h2 em{color:var(--accent-text)}
   .contact .cta{justify-content:center}
@@ -149,6 +157,10 @@
     .avail b{font-size:14px}
     .contact .postmark{width:220px;right:-70px;top:10px}
     .since{width:130px;margin-top:20px;--r:4px;--s:12px}
+    .foto-wrap{width:190px;margin-top:20px}
+    .foto-selo{--r:4px;--s:12px;width:100%;margin:0}
+    .fs-in small{font-size:10px;letter-spacing:.16em}
+    .pfoto{right:-16%;bottom:16%}
     .stats{gap:28px}
               }
 </style>
@@ -239,7 +251,25 @@
 <section id="sobre"><div class="wrap about">
   <div class="about-side">
     <h2 data-i18n="h_about">Sobre mim</h2>
-    <div class="perf mini since" style="--rot:-5deg"><svg viewBox="0 0 80 96"><rect x="1" y="1" width="78" height="94" fill="url(#hatch2)" stroke="#2a0b80" stroke-width="2"/><rect x="10" y="14" width="60" height="58" fill="#f1e9d8" stroke="#2a0b80"/><text x="40" y="38" text-anchor="middle" font-family="Instrument Serif,serif" font-size="11" letter-spacing="2" fill="#2a0b80" data-i18n="since">DESDE</text><text x="40" y="62" text-anchor="middle" font-family="Instrument Serif,serif" font-size="24" fill="#2a0b80">2024</text><text x="40" y="10.5" text-anchor="middle" font-family="Instrument Serif,serif" font-size="8.5" letter-spacing="1.5" fill="#2a0b80" data-i18n="editing">EDITANDO</text><text x="40" y="86" text-anchor="middle" font-family="Instrument Serif,serif" font-size="9" letter-spacing="1.5" fill="#2a0b80" data-i18n="pro">PROFISSIONAL</text></svg></div>
+    <div class="foto-wrap">
+      <div class="perf mini since foto-selo" style="--rot:-4deg"><div class="fs-in">
+        <small data-i18n="fs_top">VICTOR HUGO</small>
+        <div class="fs-img"><img src="img/foto.jpg" alt="Victor Hugo, editor de vídeo" loading="lazy"></div>
+        <small data-i18n="fs_bot">EDITANDO DESDE 2024</small>
+      </div></div>
+      <svg class="postmark pfoto" viewBox="0 0 360 160" aria-hidden="true">
+        <defs><path id="pm-top-fo" d="M40 80 a50 50 0 0 1 100 0"/><path id="pm-bot-fo" d="M34 80 a56 56 0 0 0 112 0"/></defs>
+        <g fill="none" stroke="#c3242b" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="90" cy="80" r="66"/><circle cx="90" cy="80" r="44"/>
+          <path d="M160 52 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M160 80 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M160 108 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+        </g>
+        <g fill="#c3242b" font-family="Inter,sans-serif" font-weight="700" text-anchor="middle">
+          <text font-size="11" letter-spacing="2.5"><textPath href="#pm-top-fo" startOffset="50%">RECIFE · PE</textPath></text>
+          <text font-size="11" letter-spacing="2.5" dy="9"><textPath href="#pm-bot-fo" startOffset="50%">BRASIL ✦</textPath></text>
+          <text x="90" y="86" font-size="15" letter-spacing="1">2024</text>
+        </g>
+      </svg>
+    </div>
   </div>
   <div>
     <p data-i18n="ab1">Edito vídeos profissionalmente desde 2024. Nesse tempo, trabalhei com marcas, especialistas e infoprodutores de nichos bem diferentes: arquitetura e construção, saúde e nutrição, fitness, carreira e eventos. Cada cliente tem a sua cara, e eu adapto o estilo da edição a ela sem perder a identidade da marca.</p>
@@ -387,6 +417,7 @@ const EN_TXT = {
   ab2:"Day to day, I do a bit of everything: talking heads with captions and motion graphics, paid social ads with multiple hook variations, launch videos, event aftermovies and YouTube videos, both vertical and horizontal.",
   ab3:"In the edit, I take care of cutting, pacing, color, animated lettering and sound design. The goal is always the same: grab attention in the first seconds and get the message across the right way.",
   sk_cap:"Animated captions",
+  fs_top:"VICTOR HUGO", fs_bot:"EDITING SINCE 2024",
   pc1:"SENT FROM", pc2:"TO YOU ✦", pc3:"BRAZIL", ads_t:"PAID", ads_b:"SOCIAL",
   h_contact:"Let's make the <em>next</em> one.",
   ct_lead:"I reply fast. Reach me on whichever channel you prefer.",
