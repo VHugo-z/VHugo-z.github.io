@@ -10,309 +10,537 @@
 <meta property="og:image" content="capas/4.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c0d; --bg2:#141416; --line:#26262a; --text:#f2f0ec; --muted:#9a978f;
-    --accent:#2a0b80; --accent-text:#a48bff; --radius:14px;
+    --paper:#f2ead9; --paper2:#e9dfca; --card:#fffaf0; --letter:#fffdf7;
+    --ink:#2a0b80; --ink2:#4a2bb0; --red:#c3242b; --text:#1f1a2e; --muted:#6a6377; --line:rgba(42,11,128,.18);
+    --bg:#0f0d15; --fg:#f2ead9; --fg2:#a8a1b6; --lav:#a48bff; --red2:#ff5a61; --dline:rgba(242,234,217,.16);
+    --mono:"Courier Prime","Courier New",monospace; --serif:"Instrument Serif",Georgia,serif; --hand:Caveat,cursive;
+    --air:repeating-linear-gradient(-45deg,var(--red) 0 14px,transparent 14px 22px,var(--ink) 22px 36px,transparent 36px 44px);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;overflow-x:hidden}
-  body{overflow-x:hidden}
-  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden;color:var(--fg);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;
+    background-color:var(--bg);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono)}
 
   /* topo */
-  nav{position:sticky;top:0;z-index:20;background:rgba(12,12,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .logo{font-weight:600;letter-spacing:.02em}
-  .logo span{color:var(--accent-text)}
-  .lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-left:18px}
-  .lang button{background:none;border:0;color:var(--muted);font:600 12px/1 Inter,sans-serif;letter-spacing:.08em;padding:8px 10px;cursor:pointer;transition:.15s}
-  .lang button:hover{color:var(--text)}
-  .lang button.on{background:var(--accent);color:#fff}
-  nav ul{margin-left:auto}
-  nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
-  nav ul a:hover{color:var(--text)}
+  nav{position:sticky;top:0;z-index:20;background:rgba(15,13,21,.84);backdrop-filter:blur(10px);border-bottom:1px dashed var(--dline)}
+  nav::before{content:"";display:block;height:5px;background:var(--air)}
+  nav .wrap{display:flex;align-items:center;height:62px}
+  .logo{display:flex;align-items:center;font:italic 400 28px/1 var(--serif);color:var(--fg)}
+  .logo span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lav);margin:0 0 0 3px;align-self:flex-end;translate:0 -3px;font-size:0;box-shadow:0 0 10px rgba(164,139,255,.55)}
+  nav ul{margin-left:auto;display:flex;gap:30px;list-style:none;font:400 14px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg2)}
+  nav ul a{transition:color .2s}
+  nav ul a:hover{color:var(--fg)}
+  .lang{display:flex;border:1.5px solid var(--fg);margin-left:24px;transform:rotate(-2deg)}
+  .lang button{background:none;border:0;color:var(--fg);font:700 12px/1 var(--mono);letter-spacing:.1em;padding:7px 9px;cursor:pointer}
+  .lang button.on{background:var(--fg);color:var(--bg)}
 
-  header{padding:96px 0 64px;display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:center}
-  /* selo postal */
-  :root{--paper:#f1e9d8;--ink:#2a0b80}
-  .face{position:relative;display:grid;place-items:center;padding:20px 0}
-  .holder{position:relative;width:100%;max-width:340px}
-  .holder:hover .avail{transform:rotate(-4deg) translateY(-6px)}
-  .stamp-wrap{position:relative;width:100%;transform:rotate(-4deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
-  .stamp-wrap:hover{transform:rotate(0deg) translateY(-6px)}
-  .perf{--r:7px;--s:20px;background:var(--paper);padding:calc(var(--s) * .9);
-    -webkit-mask:radial-gradient(circle var(--r) at 50% 50%,#0000 96%,#000) calc(var(--s) / -2) calc(var(--s) / -2) / var(--s) var(--s) round,
-                 linear-gradient(#000 0 0) center / calc(100% - var(--s)) calc(100% - var(--s)) no-repeat;
-            mask:radial-gradient(circle var(--r) at 50% 50%,#0000 96%,#000) calc(var(--s) / -2) calc(var(--s) / -2) / var(--s) var(--s) round,
-                 linear-gradient(#000 0 0) center / calc(100% - var(--s)) calc(100% - var(--s)) no-repeat}
+  /* botões */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;font:700 14px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--fg);color:var(--fg);transition:transform .2s,box-shadow .2s,background .2s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--lav)}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--fg);outline:1.5px dashed rgba(242,234,217,.55);outline-offset:-6px}
+  .btn.primary:hover{box-shadow:4px 4px 0 var(--red)}
+
+  /* hero */
+  header.wrap{padding-top:72px;padding-bottom:84px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  .label{display:inline-flex;align-items:center;gap:10px;font:400 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fg);border:1.5px solid var(--fg);padding:8px 12px;transform:rotate(-1.5deg)}
+  .label i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+  h1{font:400 clamp(54px,7.6vw,112px)/.95 var(--serif);letter-spacing:-.02em;color:var(--fg);margin:28px 0 26px;max-width:12ch}
+  h1 em{color:var(--lav);position:relative;white-space:nowrap}
+  h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.11em;background:var(--lav);opacity:.25;border-radius:40% 60% 50% 50%;transform:rotate(-1.5deg)}
+  .lead{font-size:18px;color:var(--fg2);max-width:52ch}
+  .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .stats{display:flex;gap:16px;margin-top:48px;flex-wrap:wrap}
+  .stats div{border:1.5px dashed var(--dline);padding:12px 16px 10px;background:rgba(242,234,217,.04);transform:rotate(var(--r,0deg))}
+  .stats b{display:block;font:400 34px/1 var(--serif);color:var(--fg);margin-bottom:6px}
+  .stats span{font:400 12px/1.2 var(--mono);letter-spacing:.06em;color:var(--fg2);text-transform:uppercase}
+
+  /* envelope + selo */
+  .art{position:relative;width:100%;max-width:640px;margin-left:auto;align-self:start;margin-top:36px;aspect-ratio:600/430}
+  .envelope{position:absolute;left:0;right:4%;top:11%;aspect-ratio:1.55;background:var(--card);transform:rotate(3.5deg);padding:9px;
+    box-shadow:0 30px 50px -20px rgba(0,0,0,.75),0 2px 0 rgba(0,0,0,.04)}
+  .envelope::before{content:"";position:absolute;inset:0;background:var(--air);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:9px}
+  .env-in{position:relative;height:100%;border:1px solid rgba(42,11,128,.08);padding:9% 8%;display:flex;flex-direction:column;justify-content:flex-end}
+  .env-in .via{position:absolute;left:8%;top:12%;font:700 11px/1 var(--mono);letter-spacing:.22em;color:var(--ink);border:1.5px solid var(--ink);padding:6px 8px 5px;transform:rotate(-4deg)}
+  .addr{font:600 clamp(17px,1.75vw,25px)/1.2 var(--hand);color:var(--ink);max-width:74%}
+  .addr p{border-bottom:1px solid rgba(42,11,128,.25);padding:4px 0 2px}
+  .addr small{font:400 11px/1 var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-right:6px}
+  .holder{position:absolute;right:0;top:0;width:40%}
+  .stamp-wrap{position:relative;transform:rotate(-5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 14px 18px rgba(60,35,10,.35))}
+  .stamp-wrap:hover{transform:rotate(0) translateY(-6px)}
+  .perf{--r:7px;--s:20px;background:#f1e9d8;padding:calc(var(--s) * .9);
+    -webkit-mask:radial-gradient(circle var(--r) at 50% 50%,#0000 96%,#000) calc(var(--s)/-2) calc(var(--s)/-2)/var(--s) var(--s) round,linear-gradient(#000 0 0) center/calc(100% - var(--s)) calc(100% - var(--s)) no-repeat;
+            mask:radial-gradient(circle var(--r) at 50% 50%,#0000 96%,#000) calc(var(--s)/-2) calc(var(--s)/-2)/var(--s) var(--s) round,linear-gradient(#000 0 0) center/calc(100% - var(--s)) calc(100% - var(--s)) no-repeat}
+  .holder .perf{--r:4.5px;--s:13px}
   .stamp{aspect-ratio:340/420}
   .stamp svg{display:block;width:100%;height:100%}
-  .postmark{position:absolute;pointer-events:none}
-  .face .postmark{width:84%;left:1%;bottom:5%;transform:rotate(-6deg);opacity:.9;mix-blend-mode:multiply}
-  .face .postmark [stroke]{stroke:#c3242b}
-  .face .postmark [fill="#a48bff"]{fill:#c3242b}
-  .avail{position:absolute;bottom:-22px;right:-46px;transform:rotate(-8deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);padding:5px;background:repeating-linear-gradient(-45deg,#c3242b 0 9px,#f1e9d8 9px 18px,#2a0b80 18px 27px,#f1e9d8 27px 36px);box-shadow:0 8px 18px rgba(0,0,0,.4)}
-  .avail div{display:flex;align-items:center;gap:10px;background:#f1e9d8;color:#2a0b80;padding:8px 14px 8px 12px}
+  .postmark{position:absolute;pointer-events:none;mix-blend-mode:multiply}
+  .env-in .postmark{width:50%;left:30%;top:9%;transform:rotate(-8deg);opacity:.85}
+  .avail{position:absolute;bottom:2%;right:2%;transform:rotate(-6deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);background:var(--card);padding:6px;box-shadow:0 10px 18px -8px rgba(60,35,10,.5)}
+  .avail::before{content:"";position:absolute;left:50%;top:-14px;width:10px;height:10px;border-radius:50%;border:2px solid var(--muted);transform:translateX(-50%)}
+  .avail div{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--ink);color:var(--ink);padding:8px 14px 8px 12px}
   .avail i{flex:none;width:9px;height:9px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 3px rgba(31,157,85,.22);animation:pulse 2s infinite}
-  .avail span{font:600 11px/1.15 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-  .avail b{display:block;font:italic 400 17px/1.05 "Instrument Serif",Georgia,serif;letter-spacing:0;text-transform:none}
+  .avail span{font:700 11px/1.15 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+  .avail b{display:block;font:italic 400 18px/1.05 var(--serif);letter-spacing:0;text-transform:none}
+  .art:hover .avail{transform:rotate(-2deg) translateY(-4px)}
   @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(31,157,85,0)}}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:6px 14px}
-  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent-text);box-shadow:0 0 10px var(--accent-text)}
-  h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(48px,8vw,104px);line-height:.98;letter-spacing:-.02em;margin:24px 0 24px;max-width:14ch}
-  h1 em{color:var(--accent-text)}
-  .lead{font-size:18px;color:var(--muted);max-width:56ch}
-  .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:6px;font-weight:500;font-size:15px;border:1px solid var(--line);transition:.2s}
-  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .btn:hover{transform:translateY(-2px)}
-  .stats{display:flex;gap:28px 40px;margin-top:56px;flex-wrap:wrap}
-  .stats b{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:34px;line-height:1;letter-spacing:-.02em;margin-bottom:8px}
-  .stats span{font-size:13px;color:var(--muted)}
 
-  /* trabalhos */
-  section{padding:56px 0}
-  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-  h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:44px;line-height:1}
-  .filters{display:flex;gap:8px;flex-wrap:wrap}
-  .filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:5px;font:inherit;font-size:14px;cursor:pointer;transition:.2s}
-  .filters button:hover{color:var(--text)}
-  .filters button.on{background:var(--text);color:#111;border-color:var(--text)}
+  /* cabeçalho de seção */
+  section{padding:64px 0}
+  .sec-head{position:relative;margin-bottom:36px;padding-top:26px}
+  .sec-head::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--air);opacity:.9}
+  .sec-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .sec-no{display:block;font:400 13px/1 var(--mono);letter-spacing:.2em;color:var(--red2);margin-bottom:8px}
+  h2{font:italic 400 clamp(56px,8.4vw,124px)/.9 var(--serif);letter-spacing:-.02em;color:var(--fg)}
+  .sec-sub{font:400 14px/1.4 var(--mono);color:var(--muted);letter-spacing:.04em;max-width:34ch;text-align:right}
 
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  /* aparecer ao rolar */
+  /* filtros = carimbos */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+  .filters button{background:none;border:1.5px dashed rgba(242,234,217,.5);color:var(--fg);padding:9px 14px 8px;font:700 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+  .filters button:nth-child(odd){transform:rotate(-1.5deg)}
+  .filters button:nth-child(even){transform:rotate(1.2deg)}
+  .filters button:hover{transform:rotate(0) translateY(-2px)}
+  .filters button.on{background:var(--fg);color:var(--bg);border-color:var(--fg);border-style:solid}
+
+  /* trabalhos = cartões-postais */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 28px}
   .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
   .js .rv.in{opacity:1;transform:none}
-  .js .card.rv .meta{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--d,0s) + .18s)}
-  .js .card.rv.in .meta{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.js .rv,.js .card.rv .meta{opacity:1;transform:none;transition:none}}
-  .card{cursor:pointer;display:flex;flex-direction:column;gap:12px}
+  @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+  .card{cursor:pointer}
   .card.wide{grid-column:1/-1}
-  .thumb{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--bg2);aspect-ratio:9/16;border:1px solid var(--line)}
+  .pc{position:relative;background:var(--card);padding:10px 10px 0;transform:rotate(var(--rot,0deg));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;
+    box-shadow:0 1px 0 rgba(0,0,0,.05),0 18px 30px -14px rgba(0,0,0,.7)}
+  .card:hover .pc{transform:rotate(0) translateY(-6px);box-shadow:0 1px 0 rgba(0,0,0,.05),0 30px 46px -16px rgba(0,0,0,.75)}
+  .thumb{position:relative;overflow:hidden;background:#1b1726;aspect-ratio:9/16}
   .card.wide .thumb{aspect-ratio:16/9}
-  .thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
   .thumb video{opacity:0;transition:opacity .3s}
   .card:hover .thumb video.ready{opacity:1}
-  .card:hover .thumb img{transform:scale(1.03)}
-  .play{position:absolute;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);transition:.2s}
-  .play svg{width:16px;margin-left:3px;fill:#fff}
-  .card:hover .play{background:var(--accent)}
+  .card:hover .thumb img{transform:scale(1.04)}
+  .play{position:absolute;left:12px;bottom:12px;width:46px;height:46px;border-radius:50%;background:rgba(242,234,217,.92);display:grid;place-items:center;transition:.25s}
+  .play svg{width:15px;margin-left:3px;fill:var(--ink)}
+  .card:hover .play{background:var(--red)}
   .card:hover .play svg{fill:#fff}
-  .dur{position:absolute;right:12px;top:12px;font-size:12px;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:6px}
-  .tag-star{position:absolute;left:10px;top:10px;--r:2.5px;--s:8px;padding:7px 10px 6px;font-family:"Instrument Serif",serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);transform:rotate(-3deg)}
-  .tag-star span{display:block;border:1px solid var(--ink);padding:1px 7px 0;line-height:1.4}
-  .meta h3{font-size:15px;font-weight:600}
-  .meta p{font-size:13px;color:var(--muted)}
+  .tag-star{position:absolute;left:10px;top:10px;--r:2.5px;--s:8px;padding:7px 10px 6px;font:400 13px/1 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);transform:rotate(-3deg)}
+  .tag-star span{display:block;border:1px solid var(--ink);padding:2px 7px 1px;line-height:1.4}
+  .meta{position:relative;padding:14px 76px 16px 4px;min-height:86px}
+  .meta h3{font:400 22px/1.05 var(--serif);color:var(--text)}
+  .meta p{font:400 12.5px/1.35 var(--mono);color:var(--muted);margin-top:5px}
+  .cpm{position:absolute;right:0;top:6px;width:70px;transform:rotate(-14deg);mix-blend-mode:multiply;opacity:.88;pointer-events:none}
+  .cpm circle{fill:none;stroke:var(--red);stroke-width:2.2}
+  .cpm text{fill:var(--red);font:700 8.6px var(--mono);letter-spacing:.8px;text-anchor:middle}
+  .cpm .pmd{font:400 17px var(--serif);letter-spacing:0}
+  .card.wide .meta{padding-right:96px}
+  .card.wide .cpm{width:76px;top:4px;right:8px}
   .card.hide{display:none}
 
-  /* sobre */
-  .about{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;border-top:1px solid var(--line);padding-top:72px}
-  .about p{color:var(--muted);font-size:17px;margin-bottom:16px}
-  .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-  .skills span{border:1px solid var(--line);padding:7px 14px;border-radius:5px;font-size:13px}
+  /* sobre = carta */
+  .about{display:grid;grid-template-columns:.85fr 1.35fr;gap:64px;align-items:start}
+  .about-side{display:flex;flex-direction:column;align-items:center;gap:34px;padding-top:12px}
+  .foto-wrap{position:relative;width:min(100%,280px)}
+  .foto-selo{--r:6px;--s:18px;background:var(--letter);transform:rotate(-4deg);filter:drop-shadow(0 16px 22px rgba(60,35,10,.4));transition:transform .4s}
+  .foto-selo:hover{transform:rotate(0) scale(1.03)}
+  .fs-in{border:2.5px solid var(--ink);padding:8px 8px 7px;background:repeating-linear-gradient(0deg,rgba(42,11,128,.14) 0 1px,transparent 1px 3px)}
+  .fs-in small{display:block;width:max-content;margin:0 auto;background:var(--letter);padding:0 8px;color:var(--ink);font:400 13px/1.3 var(--serif);letter-spacing:.22em}
+  .fs-img{margin:7px 0;border:1.5px solid var(--ink);background:#f1e9d8;padding:5px}
+  .fs-img img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:sepia(.12) contrast(1.04)}
+  .pfoto{width:62%;right:-18%;bottom:12%;transform:rotate(-10deg);mix-blend-mode:normal}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:340px}
+  .tags span{position:relative;background:var(--card);font:700 12px/1 var(--mono);letter-spacing:.06em;color:var(--ink);text-transform:uppercase;padding:9px 12px 8px 22px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%);box-shadow:0 6px 12px -8px rgba(60,35,10,.5)}
+  .tags span::before{content:"";position:absolute;left:9px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}
+  .letter{padding-top:8px}
+  .letter p{font-size:17.5px;line-height:1.75;color:var(--fg2);margin-bottom:22px;max-width:62ch}
+  .letter p:first-of-type{font-size:21px;line-height:1.6;color:var(--fg)}
+  .letter .sign{font:700 42px/1 var(--hand);color:var(--lav);margin-top:30px}
+  .letter .sign small{display:block;font:400 12px/1.8 var(--mono);letter-spacing:.14em;color:var(--fg2);text-transform:uppercase}
 
-  /* contato */
-  .contact{text-align:center;padding:96px 0 80px;border-top:1px solid var(--line);margin-top:48px;position:relative;overflow:hidden}
-  .contact .postmark{width:340px;right:-40px;top:24px;transform:rotate(14deg);opacity:.55}
-  .mini-stamps{display:flex;justify-content:center;gap:18px;margin-bottom:28px}
-  .mini{--r:4px;--s:12px;width:84px;transform:rotate(var(--rot));transition:transform .3s}
+  /* ferramentas = coleção de selos */
+  .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;max-width:960px;margin:0 auto}
+  .tool{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .tool .perf{--r:5px;--s:15px;width:100%;max-width:190px;background:var(--bg,#e8defc);transform:rotate(var(--rot));transition:transform .35s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 12px 16px rgba(60,35,10,.3))}
+  .tool:hover .perf{transform:rotate(0) translateY(-6px)}
+  .ts{border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:-6px;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:14px 8px 10px;color:var(--ink)}
+  .ts small{font:700 10px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+  .ts b{font:400 clamp(54px,6vw,76px)/1 var(--serif);letter-spacing:-.02em}
+  .ts em{font:italic 400 15px/1 var(--serif)}
+  .tool ul{list-style:none;margin-top:20px;font:400 13px/1.5 var(--mono);color:var(--fg2)}
+  .tool li::before{content:"✦ ";color:var(--lav)}
+
+  /* contato = envelope */
+  .contact{padding:72px 0 90px}
+  .big-env{position:relative;max-width:1000px;margin:0 auto;background:var(--card);padding:12px;transform:rotate(-.8deg);box-shadow:0 40px 60px -36px rgba(60,35,10,.6)}
+  .big-env::before{content:"";position:absolute;inset:0;background:var(--air);padding:12px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  .be-in{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding:54px 56px 50px}
+  .contact h2{font-size:clamp(50px,6.6vw,92px);font-style:normal;color:var(--ink)}
+  .contact .lead{color:var(--muted)}
+  .contact .sec-no{color:var(--red)}
+  .contact .btn{border-color:var(--ink);color:var(--ink)}
+  .contact .btn:hover{box-shadow:4px 4px 0 var(--ink)}
+  .contact .btn.primary{color:var(--paper)}
+  .contact .btn.primary:hover{box-shadow:4px 4px 0 var(--red)}
+  .contact h2 em{font-style:italic;color:var(--red)}
+  .contact .lead{margin-top:18px}
+  .to{position:relative;padding-top:120px}
+  .to .mini-stamps{position:absolute;right:-6px;top:-18px;display:flex;gap:8px}
+  .mini{--r:4px;--s:12px;width:78px;transform:rotate(var(--rot));transition:transform .3s;filter:drop-shadow(0 8px 10px rgba(60,35,10,.28))}
   .mini:hover{transform:rotate(0) scale(1.06)}
   .mini svg{display:block;width:100%}
-  .about-side{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-  .since{width:min(100%,250px);margin-top:36px;--r:7px;--s:20px}
-  .foto-wrap{position:relative;width:min(100%,270px);margin-top:36px}
-  .foto-selo{width:100%;margin:0;--r:6px;--s:18px;background:#fffdf6;filter:drop-shadow(0 16px 26px rgba(0,0,0,.55))}
-  .foto-selo:hover{transform:rotate(0) scale(1.03)}
-  .fs-in{border:2.5px solid #2a0b80;padding:8px 8px 7px;background:repeating-linear-gradient(0deg,rgba(42,11,128,.14) 0 1px,transparent 1px 3px)}
-  .fs-in small{display:block;width:max-content;margin:0 auto;background:#fffdf6;padding:0 8px;color:#2a0b80;font:400 13px/1.3 "Instrument Serif",serif;letter-spacing:.22em}
-  .fs-img{margin:7px 0;border:1.5px solid #2a0b80;background:#f1e9d8;padding:5px}
-  .fs-img img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:sepia(.12) contrast(1.04)}
-  .pfoto{position:absolute;width:60%;right:-14%;bottom:16%;transform:rotate(-10deg);opacity:.9;pointer-events:none;filter:drop-shadow(0 0 1px rgba(255,253,246,.6))}
-  .contact h2{font-size:clamp(44px,7vw,84px);margin-bottom:16px}
-  .contact h2 em{color:var(--accent-text)}
-  .contact .cta{justify-content:center}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
+  .to .postmark{width:250px;right:60px;top:40px;transform:rotate(10deg);opacity:.8}
+  .to-line{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid rgba(42,11,128,.25);padding:10px 0 6px;font:600 26px/1.15 var(--hand);color:var(--ink);transition:color .2s,padding .2s}
+  .to-line small{flex:none;width:92px;font:400 11px/1 var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  a.to-line:hover{color:var(--red);padding-left:6px}
+  .contact .cta{margin-top:30px}
+  footer{text-align:center;color:var(--fg2);font:400 13px/1.6 var(--mono);letter-spacing:.06em;padding:10px 0 44px}
 
   /* player */
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;display:none;align-items:center;justify-content:center;padding:24px}
+  .modal{position:fixed;inset:0;background:rgba(20,14,34,.94);z-index:50;display:none;align-items:center;justify-content:center;padding:24px}
   .modal.open{display:flex}
-  .modal video{max-height:90vh;max-width:100%;border-radius:12px;background:#000}
-  .modal .x{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1}
-  .modal .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--muted);font-size:14px}
+  .modal video{max-height:86vh;max-width:100%;background:#000;border:10px solid var(--card);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .modal .x{position:absolute;top:16px;right:22px;background:none;border:0;color:var(--paper);font-size:38px;cursor:pointer;line-height:1}
+  .modal .cap{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#cfc6b4;font:400 14px/1.4 var(--mono);padding:0 20px}
 
-  @media (max-width:980px){ .grid{grid-template-columns:repeat(3,1fr)} .about{grid-template-columns:1fr;gap:24px} }
-  @media (max-width:680px){
+  @media (max-width:1020px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .tools{grid-template-columns:repeat(2,1fr)}
+    .about{grid-template-columns:1fr;gap:40px}
+    .be-in{grid-template-columns:1fr;gap:24px}
+    .to{padding-top:110px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
     nav ul{display:none}
-    .grid{grid-template-columns:repeat(2,1fr);gap:14px}
-    header{padding:48px 0 40px;grid-template-columns:1fr}
-    .face{order:-1;padding:8px 0 0}
-    .holder{max-width:210px}
-    .avail{right:-26px;bottom:-16px}
-    .avail div{padding:6px 10px;gap:8px}
-    .avail span{font-size:9px}
-    .avail b{font-size:14px}
-    .contact .postmark{width:220px;right:-70px;top:10px}
-    .since{width:130px;margin-top:20px;--r:4px;--s:12px}
-    .foto-wrap{width:190px;margin-top:20px}
-    .foto-selo{--r:4px;--s:12px;width:100%;margin:0}
-    .fs-in small{font-size:10px;letter-spacing:.16em}
-    .pfoto{right:-16%;bottom:16%}
-    .stats{gap:28px}
-              }
+    .lang{margin-left:auto}
+    header.wrap{padding-top:28px;padding-bottom:48px;grid-template-columns:1fr;gap:28px}
+    .art{order:-1;max-width:420px;margin:0 auto;align-self:center}
+    .addr{font-size:15.5px;max-width:76%}
+    .holder{width:36%}
+    .env-in .postmark{width:44%;left:36%;top:6%}
+    .env-in{padding:8% 7% 16%}
+    .label{font-size:11px;letter-spacing:.08em;padding:7px 10px}
+    .avail{bottom:0;right:0}
+    .stats{gap:12px}
+    .stats div{padding:10px 12px 8px}
+    .stats b{font-size:26px}
+    .sec-sub{text-align:left}
+    .grid{grid-template-columns:repeat(2,1fr);gap:22px 14px}
+    .pc{padding:6px 6px 0}
+    .meta{padding:10px 44px 12px 2px;min-height:62px}
+    .meta h3{font-size:17px}
+    .meta p{font-size:11px}
+    .cpm{width:44px;top:8px;right:-2px}
+    .card.wide .cpm{width:50px;top:6px}
+    .card.wide .meta{padding-right:52px}
+    .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 26px;padding:6px 18px 10px;scrollbar-width:none}
+    .filters button{flex:none}
+    .tools{grid-template-columns:repeat(2,1fr);gap:22px}
+    .letter p{font-size:16px}
+    .letter p:first-of-type{font-size:18.5px}
+    .be-in{padding:40px 22px 34px}
+    .to{padding-top:96px}
+    .mini{width:62px}
+    .to .postmark{width:180px;right:20px}
+    .to-line{font-size:21px;flex-wrap:wrap;gap:2px 10px}
+    .to-line small{width:auto}
+  }
+
+  /* ================= ANIMAÇÕES ================= */
+  @keyframes up{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+  @keyframes wordUp{from{translate:0 108%}to{translate:0 0}}
+  @keyframes draw{from{scale:0 1}to{scale:1 1}}
+  @keyframes envIn{from{opacity:0;translate:90px 30px;rotate:12deg}to{opacity:1;translate:0 0;rotate:0deg}}
+  @keyframes drop{0%{opacity:0;translate:0 -70px;scale:1.35}60%{opacity:1;translate:0 6px;scale:.97}100%{opacity:1;translate:0 0;scale:1}}
+  @keyframes thump{0%{opacity:0;scale:2}45%{opacity:1;scale:.92}100%{scale:1}}
+  @keyframes nudge{0%,100%{translate:0 0}30%{translate:0 5px}60%{translate:0 -1px}}
+  @keyframes swingIn{0%{opacity:0;rotate:-38deg;translate:0 -24px}55%{opacity:1;rotate:9deg;translate:0 0}78%{rotate:-4deg}100%{rotate:0deg}}
+  @keyframes sway{0%,100%{rotate:0deg}50%{rotate:3.5deg}}
+  @keyframes float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+  @keyframes marq{to{translate:-50% 0}}
+  @keyframes popIn{from{opacity:0;translate:0 26px;scale:.95}to{opacity:1;translate:0 0;scale:1}}
+  @keyframes wiggle{25%{rotate:-4deg}60%{rotate:3deg}85%{rotate:-1deg}}
+  @keyframes fadeIn{from{opacity:0}}
+  @keyframes popV{from{opacity:0;scale:.86;rotate:-3deg}}
+
+  /* topo: entrada em sequência */
+  header .label{animation:up .8s cubic-bezier(.2,.8,.2,1) .05s both}
+  h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .1em 0;margin:0 -.06em -.1em 0}
+  h1 .w>span{display:inline-block;animation:wordUp 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 75ms + .15s)}
+  h1 em::after{transform-origin:left center;animation:draw .8s cubic-bezier(.7,0,.2,1) 1s both}
+  header .lead{animation:up .9s cubic-bezier(.2,.8,.2,1) .8s both}
+  header .cta{animation:up .9s cubic-bezier(.2,.8,.2,1) .95s both}
+  header .stats div{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+  header .stats div:nth-child(1){animation-delay:1.1s} header .stats div:nth-child(2){animation-delay:1.2s} header .stats div:nth-child(3){animation-delay:1.3s}
+  .envelope{animation:envIn 1s cubic-bezier(.2,.8,.2,1) .3s both,nudge .4s ease 1.85s;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .holder{animation:drop .9s cubic-bezier(.2,.8,.2,1) 1s both,float 6s ease-in-out 2.4s infinite;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .env-in .postmark{animation:thump .5s cubic-bezier(.3,1.5,.5,1) 1.75s both;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .avail{transform-origin:50% -14px;animation:swingIn 1.3s cubic-bezier(.3,1.2,.5,1) 2s both,sway 5s ease-in-out 3.4s infinite}
+  .envelope{transform:rotate(3.5deg) translate(calc(var(--px,0) * -10px),calc(var(--py,0) * -8px))}
+  .holder{transform:translate(calc(var(--px,0) * 18px),calc(var(--py,0) * 14px))}
+
+  /* barra de progresso no menu */
+  .prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--lav);transform-origin:left;scale:0 1;box-shadow:0 0 10px rgba(164,139,255,.6)}
+
+  /* fita que corre */
+  .tape{position:relative;background:var(--fg);color:var(--ink);transform:rotate(-1.6deg);margin:6px -40px 10px;overflow:hidden;padding:7px 0;box-shadow:0 18px 30px -18px rgba(0,0,0,.8)}
+  .tape::before,.tape::after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--air)}
+  .tape::before{top:0} .tape::after{bottom:0}
+  .tape-in{display:flex;width:max-content;animation:marq 38s linear infinite;padding:8px 0 6px}
+  .tape-in span{font:700 15px/1 var(--mono);letter-spacing:.18em;white-space:nowrap;padding-right:.6em}
+  .tape:hover .tape-in{animation-play-state:paused}
+
+  /* cabeçalhos de seção */
+  .js .sec-head::before{transform-origin:left center;scale:0 1;transition:scale 1.1s cubic-bezier(.7,0,.2,1)}
+  .js .sec-head.in::before{scale:1 1}
+  .js .sec-head h2{clip-path:inset(0 0 100% 0);translate:0 40px;transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1) .2s,translate 1.1s cubic-bezier(.2,.8,.2,1) .2s}
+  .js .sec-head.in h2{clip-path:inset(-20% -5% -30% -5%);translate:0 0}
+  .js .sec-head .sec-no{opacity:0;translate:-14px 0;transition:opacity .6s .1s,translate .6s .1s}
+  .js .sec-head.in .sec-no{opacity:1;translate:0 0}
+
+  /* cartões: chegam girando e depois são carimbados */
+  .js .card.rv{transform:translateY(60px) scale(.94) rotate(calc(var(--rot,0deg) * 4));transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+  .js .card.rv.in{transform:none}
+  .js .card .cpm{opacity:0;scale:2;transition:opacity .2s,scale .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--d,0s) + .6s)}
+  .js .card.in .cpm{opacity:.88;scale:1}
+  .js .card .tag-star{scale:0;transition:scale .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--d,0s) + .45s)}
+  .js .card.in .tag-star{scale:1}
+  .card.pop{animation:popIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0) * 45ms)}
+  .pc::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.28),transparent 45%)}
+  .card:hover .pc::after{opacity:1}
+  @media (hover:hover){
+    .card:hover .pc{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px);transition:transform .18s ease-out,box-shadow .45s}
+  }
+
+  /* sobre */
+  .js .about-side .foto-selo{opacity:0;scale:.6;rotate:-14deg;transition:transform .4s,opacity .6s,scale 1s cubic-bezier(.3,1.4,.5,1),rotate 1s cubic-bezier(.3,1.4,.5,1)}
+  .js .about-side.in .foto-selo{opacity:1;scale:1;rotate:0deg}
+  .js .about-side .pfoto{opacity:0;scale:2;transition:opacity .2s .85s,scale .5s cubic-bezier(.3,1.6,.5,1) .85s}
+  .js .about-side.in .pfoto{opacity:1;scale:1}
+  .js .about-side .tags span{opacity:0;translate:0 14px;transition:opacity .5s,translate .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(1s + var(--j,0) * 70ms)}
+  .js .about-side.in .tags span{opacity:1;translate:0 0}
+  .js .letter p,.js .letter .sign{opacity:0;translate:0 20px;transition:opacity .9s,translate .9s cubic-bezier(.2,.8,.2,1)}
+  .js .letter.in p,.js .letter.in .sign{opacity:1;translate:0 0}
+  .js .letter p:nth-of-type(2){transition-delay:.15s} .js .letter p:nth-of-type(3){transition-delay:.3s}
+  .js .letter .sign{clip-path:inset(0 100% 0 0);transition:opacity .3s .5s,translate .3s .5s,clip-path 1.6s cubic-bezier(.5,0,.3,1) .6s}
+  .js .letter.in .sign{clip-path:inset(-20% -10% -40% 0)}
+
+  /* ferramentas: selos caem e balançam */
+  .js .tool .perf{opacity:0;translate:0 -50px;scale:1.25;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .4s var(--d,0s),translate .85s cubic-bezier(.3,1.45,.5,1) var(--d,0s),scale .85s cubic-bezier(.3,1.45,.5,1) var(--d,0s)}
+  .js .tool.in .perf{opacity:1;translate:0 0;scale:1}
+  .tool:hover .perf{animation:wiggle .55s ease}
+  .js .tool li{opacity:0;translate:-10px 0;transition:opacity .5s,translate .5s;transition-delay:calc(var(--d,0s) + .45s + var(--j,0) * 90ms)}
+  .js .tool.in li{opacity:1;translate:0 0}
+
+  /* contato */
+  .js .big-env .mini{opacity:0;translate:0 -40px;scale:1.3;transition:transform .3s,opacity .4s,translate .8s cubic-bezier(.3,1.5,.5,1),scale .8s cubic-bezier(.3,1.5,.5,1)}
+  .js .big-env .mini:nth-child(1){transition-delay:0s,.5s,.5s,.5s} .js .big-env .mini:nth-child(2){transition-delay:0s,.68s,.68s,.68s}
+  .js .big-env.in .mini{opacity:1;translate:0 0;scale:1}
+  .js .big-env .to .postmark{opacity:0;scale:2;transition:opacity .2s 1.05s,scale .5s cubic-bezier(.3,1.6,.5,1) 1.05s}
+  .js .big-env.in .to .postmark{opacity:.8;scale:1}
+  .js .big-env .to-line{border-bottom-color:transparent;background:linear-gradient(rgba(42,11,128,.28),rgba(42,11,128,.28)) left bottom/0 1px no-repeat;opacity:0;translate:0 10px;
+    transition:color .2s,padding .2s,opacity .6s,translate .6s,background-size .9s cubic-bezier(.7,0,.2,1);transition-delay:0s,0s,calc(.4s + var(--j,0) * .12s),calc(.4s + var(--j,0) * .12s),calc(.6s + var(--j,0) * .12s)}
+  .js .big-env.in .to-line{opacity:1;translate:0 0;background-size:100% 1px}
+
+  /* player */
+  .modal.open{animation:fadeIn .3s ease}
+  .modal.open video{animation:popV .5s cubic-bezier(.2,.8,.2,1)}
+
+  @media (max-width:760px){ .tape-in span{font-size:12px} .tape{margin:0 -30px 4px} }
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
 </style>
 </head>
 <body>
 
-<nav><div class="wrap">
+<nav><div class="prog" id="prog"></div><div class="wrap">
   <a href="#" class="logo">Zeff<span>.</span></a>
-  <ul><li><a href="#trabalhos" data-i18n="nav_work">Trabalhos</a></li><li><a href="#sobre" data-i18n="nav_about">Sobre</a></li><li><a href="curriculo/" target="_blank" data-i18n="nav_cv" data-href-pt="curriculo/" data-href-en="curriculo/en/">Currículo</a></li><li><a href="#contato" data-i18n="nav_contact">Contato</a></li></ul>
+  <ul><li><a href="#trabalhos" data-i18n="nav_work">Trabalhos</a></li><li><a href="#sobre" data-i18n="nav_about">Sobre</a></li><li><a href="#ferramentas" data-i18n="nav_tools">Ferramentas</a></li><li><a href="curriculo/" target="_blank" data-i18n="nav_cv" data-href-pt="curriculo/" data-href-en="curriculo/en/">Currículo</a></li><li><a href="#contato" data-i18n="nav_contact">Contato</a></li></ul>
   <div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="pt">PT</button><button data-lang="en">EN</button></div>
 </div></nav>
 
 <header class="wrap">
   <div>
-  <h1 data-i18n="h1">Edição que <em>prende</em> no primeiro segundo.</h1>
-  <p class="lead" data-i18n="lead">Olá! Me chamo Victor Hugo e eu sou editor de vídeos! Faço Reels, anúncios de tráfego, lançamentos, vídeos de evento e YouTube, com ritmo, motion e acabamento de cinema.</p>
-  <div class="cta">
-    <a href="#trabalhos" class="btn primary" data-i18n="btn_work">Ver trabalhos ↓</a>
-    <a href="#contato" class="btn" data-i18n="btn_talk">Falar comigo</a>
-    <a href="curriculo/Curriculo-Victor-Hugo.pdf" class="btn" download data-i18n="btn_cv" data-href-pt="curriculo/Curriculo-Victor-Hugo.pdf" data-href-en="curriculo/en/Resume-Victor-Hugo.pdf">Baixar currículo ↓</a>
+    <h1 data-i18n="h1">Edição que <em>prende</em> no primeiro segundo.</h1>
+    <p class="lead" data-i18n="lead">Olá! Me chamo Victor Hugo e eu sou editor de vídeos! Faço Reels, anúncios de tráfego, lançamentos, vídeos de evento e YouTube, com ritmo, motion e acabamento de cinema.</p>
+    <div class="cta">
+      <a href="#trabalhos" class="btn primary" data-i18n="btn_work">Ver trabalhos ↓</a>
+      <a href="#contato" class="btn" data-i18n="btn_talk">Falar comigo</a>
+      <a href="curriculo/Curriculo-Victor-Hugo.pdf" class="btn" download data-i18n="btn_cv" data-href-pt="curriculo/Curriculo-Victor-Hugo.pdf" data-href-en="curriculo/en/Resume-Victor-Hugo.pdf">Currículo ↓</a>
+    </div>
+    <div class="stats">
+      <div style="--r:-1.5deg"><b id="nproj">21</b><span data-i18n="st1">projetos no portfólio</span></div>
+      <div style="--r:1deg"><b>9:16 · 16:9</b><span data-i18n="st2">Reels, anúncios e YouTube</span></div>
+      <div style="--r:-.5deg"><b>Motion</b><span data-i18n="st3">letterings, legendas e cor</span></div>
+    </div>
   </div>
-  <div class="stats">
-    <div><b>21</b><span data-i18n="st1">projetos em destaque</span></div>
-    <div><b>9:16 · 16:9</b><span data-i18n="st2">Reels, anúncios e YouTube</span></div>
-    <div><b>Motion</b><span data-i18n="st3">letterings, legendas e cor</span></div>
-  </div>
-  </div>
-  <div class="face"><div class="holder"><div class="stamp-wrap">
-    <div class="perf stamp"><svg viewBox="0 0 300 380" role="img" aria-label="Selo com a máscara do Zeff">
-      <defs>
-        <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 2h4" stroke="#2a0b80" stroke-width=".9" opacity=".55"/></pattern>
-        <pattern id="cross" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 3h6M3 0v6" stroke="#2a0b80" stroke-width=".7" opacity=".35"/></pattern>
-        <path id="ring" d="M150 58 a120 132 0 1 1 -0.1 0"/>
-        <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .2  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-        <clipPath id="oval"><ellipse cx="150" cy="190" rx="98" ry="110"/></clipPath>
-      </defs>
-      <rect x="2" y="2" width="296" height="376" fill="url(#hatch)" stroke="#2a0b80" stroke-width="3"/>
-      <rect x="8" y="8" width="284" height="364" fill="none" stroke="#2a0b80" stroke-width="1"/>
-      <ellipse cx="150" cy="190" rx="132" ry="146" fill="url(#cross)"/>
-      <ellipse cx="150" cy="190" rx="112" ry="124" fill="#f1e9d8" stroke="#2a0b80" stroke-width="2.5"/>
-      <text font-family="Instrument Serif,serif" font-size="15.5" letter-spacing="2.4" fill="#2a0b80"><textPath href="#ring" startOffset="0" data-i18n="ring">ZEFF ✦ EDITOR DE VÍDEO ✦ CORTE ✦ COR ✦ MOTION ✦ SOM ✦ PORTFÓLIO ✦</textPath></text>
-      <ellipse cx="150" cy="190" rx="98" ry="110" fill="#f1e9d8" stroke="#2a0b80" stroke-width="1.5"/>
-      <g clip-path="url(#oval)" stroke="#2a0b80" stroke-width=".6" opacity=".22">
-        <path d="M150 190 L150 70 M150 190 L210 86 M150 190 L250 140 M150 190 L262 200 M150 190 L240 262 M150 190 L60 262 M150 190 L38 200 M150 190 L50 140 M150 190 L90 86"/>
-      </g>
-      <image href="img/rosto.png" x="66" y="104" width="168" height="170" preserveAspectRatio="xMidYMid meet"/>
-      <path d="M214 112 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="#2a0b80"/>
-      <g font-family="Instrument Serif,serif" fill="#2a0b80">
-        <rect x="16" y="16" width="268" height="30" fill="#f1e9d8" stroke="#2a0b80" stroke-width="1.5"/>
-        <text x="150" y="38" text-anchor="middle" font-size="20" letter-spacing="6" data-i18n="post">CORREIO DO ZEFF</text>
-        <rect x="16" y="334" width="268" height="32" fill="#f1e9d8" stroke="#2a0b80" stroke-width="1.5"/>
-        <text x="62" y="357" text-anchor="middle" font-size="16" letter-spacing="2" data-i18n="frames">QUADROS</text>
-        <text x="240" y="357" text-anchor="middle" font-size="16" letter-spacing="2" data-i18n="persec">P/ SEG</text>
-        <circle cx="150" cy="350" r="26" fill="#f1e9d8" stroke="#2a0b80" stroke-width="2"/>
-        <circle cx="150" cy="350" r="21" fill="none" stroke="#2a0b80" stroke-width=".8"/>
-        <text x="150" y="362" text-anchor="middle" font-size="32" font-style="italic">24</text>
-      </g>
-      <rect x="0" y="0" width="300" height="380" filter="url(#paper)"/>
-    </svg></div>
-    <svg class="postmark pf" viewBox="0 0 360 160" aria-hidden="true">
-      <defs><path id="pm-top-pf" d="M40 80 a50 50 0 0 1 100 0"/><path id="pm-bot-pf" d="M34 80 a56 56 0 0 0 112 0"/></defs>
-      <g fill="none" stroke="#a48bff" stroke-width="2.2" stroke-linecap="round">
-        <circle cx="90" cy="80" r="66"/><circle cx="90" cy="80" r="44"/>
-        <path d="M160 40 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
-        <path d="M160 64 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
-        <path d="M160 88 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
-        <path d="M160 112 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
-      </g>
-      <g fill="#a48bff" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle">
-        <text font-size="11" letter-spacing="2.5"><textPath href="#pm-top-pf" startOffset="50%" data-i18n="pm1">EDIÇÃO</textPath></text>
-        <text font-size="11" letter-spacing="2.5" dy="9"><textPath href="#pm-bot-pf" startOffset="50%" data-i18n="pm2">PORTFÓLIO ✦ 2026</textPath></text>
-        <text x="90" y="86" font-size="14" letter-spacing="1" data-i18n="pm3">ENTREGUE</text>
-      </g>
-    </svg>
-  </div>
+
+  <div class="art">
+    <div class="envelope"><div class="env-in">
+      <span class="via" data-i18n="via">VIA AÉREA</span>
+      <div class="addr">
+        <p><small data-i18n="to">Para</small><span data-i18n="to_v">você, que precisa de vídeos que prendem</span></p>
+        <p><small data-i18n="from">De</small><span data-i18n="from_v">Victor Hugo · Recife, PE</span></p>
+      </div>
+      <svg class="postmark" viewBox="0 0 360 160" aria-hidden="true">
+        <defs><path id="pm-top-pf" d="M40 80 a50 50 0 0 1 100 0"/><path id="pm-bot-pf" d="M34 80 a56 56 0 0 0 112 0"/></defs>
+        <g fill="none" stroke="#c3242b" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="90" cy="80" r="66"/><circle cx="90" cy="80" r="44"/>
+          <path d="M160 40 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M160 64 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+          <path d="M160 88 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M160 112 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+        </g>
+        <g fill="#c3242b" font-family="Courier Prime,monospace" font-weight="700" text-anchor="middle">
+          <text font-size="11" letter-spacing="2.5"><textPath href="#pm-top-pf" startOffset="50%" data-i18n="pm1">EDIÇÃO</textPath></text>
+          <text font-size="11" letter-spacing="2.5" dy="9"><textPath href="#pm-bot-pf" startOffset="50%" data-i18n="pm2">PORTFÓLIO ✦ 2026</textPath></text>
+          <text x="90" y="86" font-size="14" letter-spacing="1" data-i18n="pm3">ENTREGUE</text>
+        </g>
+      </svg>
+    </div></div>
+
+    <div class="holder"><div class="stamp-wrap">
+      <div class="perf stamp"><svg viewBox="0 0 300 380" role="img" aria-label="Selo com a máscara do Zeff">
+        <defs>
+          <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 2h4" stroke="#2a0b80" stroke-width=".9" opacity=".55"/></pattern>
+          <pattern id="cross" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 3h6M3 0v6" stroke="#2a0b80" stroke-width=".7" opacity=".35"/></pattern>
+          <path id="ring" d="M150 58 a120 132 0 1 1 -0.1 0"/>
+          <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .2  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+          <clipPath id="oval"><ellipse cx="150" cy="190" rx="98" ry="110"/></clipPath>
+        </defs>
+        <rect x="2" y="2" width="296" height="376" fill="url(#hatch)" stroke="#2a0b80" stroke-width="3"/>
+        <rect x="8" y="8" width="284" height="364" fill="none" stroke="#2a0b80" stroke-width="1"/>
+        <ellipse cx="150" cy="190" rx="132" ry="146" fill="url(#cross)"/>
+        <ellipse cx="150" cy="190" rx="112" ry="124" fill="#f1e9d8" stroke="#2a0b80" stroke-width="2.5"/>
+        <text font-family="Instrument Serif,serif" font-size="15.5" letter-spacing="2.4" fill="#2a0b80"><textPath href="#ring" startOffset="0" data-i18n="ring">ZEFF ✦ EDITOR DE VÍDEO ✦ CORTE ✦ COR ✦ MOTION ✦ SOM ✦ PORTFÓLIO ✦</textPath></text>
+        <ellipse cx="150" cy="190" rx="98" ry="110" fill="#f1e9d8" stroke="#2a0b80" stroke-width="1.5"/>
+        <g clip-path="url(#oval)" stroke="#2a0b80" stroke-width=".6" opacity=".22">
+          <path d="M150 190 L150 70 M150 190 L210 86 M150 190 L250 140 M150 190 L262 200 M150 190 L240 262 M150 190 L60 262 M150 190 L38 200 M150 190 L50 140 M150 190 L90 86"/>
+        </g>
+        <image href="img/rosto.png" x="66" y="104" width="168" height="170" preserveAspectRatio="xMidYMid meet"/>
+        <path d="M214 112 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="#2a0b80"/>
+        <g font-family="Instrument Serif,serif" fill="#2a0b80">
+          <rect x="16" y="16" width="268" height="30" fill="#f1e9d8" stroke="#2a0b80" stroke-width="1.5"/>
+          <text x="150" y="38" text-anchor="middle" font-size="20" letter-spacing="6" data-i18n="post">CORREIO DO ZEFF</text>
+          <rect x="16" y="334" width="268" height="32" fill="#f1e9d8" stroke="#2a0b80" stroke-width="1.5"/>
+          <text x="62" y="357" text-anchor="middle" font-size="16" letter-spacing="2" data-i18n="frames">QUADROS</text>
+          <text x="240" y="357" text-anchor="middle" font-size="16" letter-spacing="2" data-i18n="persec">P/ SEG</text>
+          <circle cx="150" cy="350" r="26" fill="#f1e9d8" stroke="#2a0b80" stroke-width="2"/>
+          <circle cx="150" cy="350" r="21" fill="none" stroke="#2a0b80" stroke-width=".8"/>
+          <text x="150" y="362" text-anchor="middle" font-size="32" font-style="italic">24</text>
+        </g>
+        <rect x="0" y="0" width="300" height="380" filter="url(#paper)"/>
+      </svg></div>
+    </div></div>
+
+
     <div class="avail" aria-label="Disponível para novos projetos"><div><i></i><span data-i18n="avail">Disponível<b>para novos projetos</b></span></div></div>
-  </div></div>
+  </div>
 </header>
 
+<div class="tape" aria-hidden="true"><div class="tape-in"><span data-i18n="tape">REELS ✦ ANÚNCIOS ✦ VSL ✦ LANÇAMENTOS ✦ EVENTOS ✦ YOUTUBE ✦ MOTION ✦ LEGENDAS ✦ COR ✦ SOUND DESIGN ✦ VÍDEOS COM IA ✦</span><span data-i18n="tape">REELS ✦ ANÚNCIOS ✦ VSL ✦ LANÇAMENTOS ✦ EVENTOS ✦ YOUTUBE ✦ MOTION ✦ LEGENDAS ✦ COR ✦ SOUND DESIGN ✦ VÍDEOS COM IA ✦</span></div></div>
+
 <section id="trabalhos"><div class="wrap">
-  <div class="head">
-    <h2 data-i18n="h_work">Trabalhos</h2>
-    <div class="filters" id="filters"></div>
-  </div>
+  <div class="sec-head"><div class="sec-row">
+    <div><span class="sec-no">Nº 01</span><h2 data-i18n="h_work">Trabalhos</h2></div>
+  </div></div>
+  <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
 </div></section>
 
-<section id="sobre"><div class="wrap about">
-  <div class="about-side">
-    <h2 data-i18n="h_about">Sobre mim</h2>
-    <div class="foto-wrap">
-      <div class="perf mini since foto-selo" style="--rot:-4deg"><div class="fs-in">
-        <small data-i18n="fs_top">VICTOR HUGO</small>
-        <div class="fs-img"><img src="img/foto.jpg" alt="Victor Hugo, editor de vídeo" loading="lazy"></div>
-        <small data-i18n="fs_bot">EDITANDO DESDE 2024</small>
-      </div></div>
-      <svg class="postmark pfoto" viewBox="0 0 360 160" aria-hidden="true">
-        <defs><path id="pm-top-fo" d="M40 80 a50 50 0 0 1 100 0"/><path id="pm-bot-fo" d="M34 80 a56 56 0 0 0 112 0"/></defs>
+<section id="sobre"><div class="wrap">
+  <div class="sec-head"><div class="sec-row">
+    <div><span class="sec-no">Nº 02</span><h2 data-i18n="h_about">Sobre mim</h2></div>
+  </div></div>
+  <div class="about">
+    <div class="about-side">
+      <div class="foto-wrap">
+        <div class="perf foto-selo"><div class="fs-in">
+          <small data-i18n="fs_top">VICTOR HUGO</small>
+          <div class="fs-img"><img src="img/foto.jpg" alt="Victor Hugo, editor de vídeo" loading="lazy"></div>
+          <small data-i18n="fs_bot">EDITANDO DESDE 2024</small>
+        </div></div>
+        <svg class="postmark pfoto" viewBox="0 0 360 160" aria-hidden="true">
+          <defs><path id="pm-top-fo" d="M40 80 a50 50 0 0 1 100 0"/><path id="pm-bot-fo" d="M34 80 a56 56 0 0 0 112 0"/></defs>
+          <g fill="none" stroke="#c3242b" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="90" cy="80" r="66"/><circle cx="90" cy="80" r="44"/>
+            <path d="M160 52 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M160 80 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M160 108 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+          </g>
+          <g fill="#c3242b" font-family="Courier Prime,monospace" font-weight="700" text-anchor="middle">
+            <text font-size="11" letter-spacing="2.5"><textPath href="#pm-top-fo" startOffset="50%">RECIFE · PE</textPath></text>
+            <text font-size="11" letter-spacing="2.5" dy="9"><textPath href="#pm-bot-fo" startOffset="50%" data-i18n="br">BRASIL ✦</textPath></text>
+            <text x="90" y="86" font-size="15" letter-spacing="1">2024</text>
+          </g>
+        </svg>
+      </div>
+      <div class="tags">
+        <span>Talking head</span><span data-i18n="tg_ads">Anúncios</span><span>VSL</span><span data-i18n="tg_launch">Lançamentos</span><span data-i18n="tg_events">Eventos</span><span>YouTube</span>
+      </div>
+    </div>
+    <div class="letter">
+      <p data-i18n="ab1">Edito vídeos profissionalmente desde 2024. Nesse tempo, trabalhei com marcas, especialistas e infoprodutores de nichos bem diferentes: arquitetura e construção, saúde e nutrição, fitness, carreira e eventos. Cada cliente tem a sua cara, e eu adapto o estilo da edição a ela sem perder a identidade da marca.</p>
+      <p data-i18n="ab2">No dia a dia, faço de tudo um pouco: talking head com legenda e motion, anúncio de tráfego com várias versões de gancho, vídeo de lançamento, aftermovie de evento e vídeo para YouTube, tanto no vertical quanto no horizontal.</p>
+      <p data-i18n="ab3">Na edição, cuido do corte, do ritmo, da cor, dos letterings animados e do sound design. O objetivo é sempre o mesmo: prender a atenção nos primeiros segundos e fazer a mensagem chegar do jeito certo.</p>
+      <div class="sign">Victor Hugo<small data-i18n="sign">o Zeff · editor de vídeo</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="ferramentas"><div class="wrap">
+  <div class="sec-head"><div class="sec-row">
+    <div><span class="sec-no">Nº 03</span><h2 data-i18n="h_tools">Ferramentas</h2></div>
+  </div></div>
+  <div class="tools">
+    <div class="tool"><div class="perf" style="--bg:#e4dbfb;--rot:-3deg"><div class="ts"><small>Premiere Pro</small><b>Pr</b><em data-i18n="t1e">edição</em></div></div>
+      <ul><li data-i18n="t1a">Corte e ritmo</li><li data-i18n="t1b">Cor e áudio</li><li data-i18n="t1c">Legendas</li></ul></div>
+    <div class="tool"><div class="perf" style="--bg:#d9d4f6;--rot:2deg"><div class="ts"><small>After Effects</small><b>Ae</b><em>motion</em></div></div>
+      <ul><li data-i18n="t2a">Letterings animados</li><li data-i18n="t2b">Motion design</li><li data-i18n="t2c">Transições</li></ul></div>
+    <div class="tool"><div class="perf" style="--bg:#d8e4f4;--rot:-1.5deg"><div class="ts"><small>Photoshop</small><b>Ps</b><em data-i18n="t3e">imagem</em></div></div>
+      <ul><li data-i18n="t3a">Tratamento de imagens</li><li data-i18n="t3b">Elementos gráficos</li></ul></div>
+    <div class="tool"><div class="perf" style="--bg:#d6eee8;--rot:2.5deg"><div class="ts"><small>Canva</small><b>Ca</b><em data-i18n="t4e">design</em></div></div>
+      <ul><li data-i18n="t4a">Artes rápidas</li><li data-i18n="t4b">Materiais de apoio</li></ul></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contato"><div class="wrap">
+  <svg width="0" height="0" style="position:absolute"><defs><pattern id="hatch2" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 1.5h3" stroke="#2a0b80" stroke-width=".6" opacity=".5"/></pattern></defs></svg>
+  <div class="big-env"><div class="be-in">
+    <div>
+      <span class="sec-no">Nº 04</span>
+      <h2 data-i18n="h_contact">Bora fazer o <em>próximo</em>?</h2>
+      <p class="lead" data-i18n="ct_lead">Respondo rápido. Me chama pelo canal que preferir.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://wa.me/5581983173258" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="mailto:victorhugomsilva9@gmail.com" data-i18n="ct_mail">E-mail</a>
+      </div>
+    </div>
+    <div class="to">
+      <div class="mini-stamps">
+        <div class="perf mini" style="--rot:-6deg"><svg viewBox="0 0 80 96"><rect x="1" y="1" width="78" height="94" fill="url(#hatch2)" stroke="#2a0b80" stroke-width="2"/><rect x="10" y="14" width="60" height="58" fill="#f1e9d8" stroke="#2a0b80"/><text x="40" y="52" text-anchor="middle" font-family="Instrument Serif,serif" font-size="28" fill="#2a0b80">9:16</text><text x="40" y="10.5" text-anchor="middle" font-family="Instrument Serif,serif" font-size="8.5" letter-spacing="1.5" fill="#2a0b80">REELS</text><text x="40" y="86" text-anchor="middle" font-family="Instrument Serif,serif" font-size="9" letter-spacing="1.5" fill="#2a0b80">VERTICAL</text></svg></div>
+        <div class="perf mini" style="--rot:5deg"><svg viewBox="0 0 80 96"><rect x="1" y="1" width="78" height="94" fill="url(#hatch2)" stroke="#2a0b80" stroke-width="2"/><rect x="10" y="14" width="60" height="58" fill="#f1e9d8" stroke="#2a0b80"/><text x="40" y="52" text-anchor="middle" font-family="Instrument Serif,serif" font-size="28" fill="#2a0b80">16:9</text><text x="40" y="10.5" text-anchor="middle" font-family="Instrument Serif,serif" font-size="8.5" letter-spacing="1.5" fill="#2a0b80">YOUTUBE</text><text x="40" y="86" text-anchor="middle" font-family="Instrument Serif,serif" font-size="9" letter-spacing="1.5" fill="#2a0b80">HORIZONTAL</text></svg></div>
+      </div>
+      <svg class="postmark" viewBox="0 0 360 160" aria-hidden="true">
+        <defs><path id="pm-top-pc" d="M40 80 a50 50 0 0 1 100 0"/><path id="pm-bot-pc" d="M34 80 a56 56 0 0 0 112 0"/></defs>
         <g fill="none" stroke="#c3242b" stroke-width="2.4" stroke-linecap="round">
           <circle cx="90" cy="80" r="66"/><circle cx="90" cy="80" r="44"/>
           <path d="M160 52 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M160 80 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M160 108 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
         </g>
-        <g fill="#c3242b" font-family="Inter,sans-serif" font-weight="700" text-anchor="middle">
-          <text font-size="11" letter-spacing="2.5"><textPath href="#pm-top-fo" startOffset="50%">RECIFE · PE</textPath></text>
-          <text font-size="11" letter-spacing="2.5" dy="9"><textPath href="#pm-bot-fo" startOffset="50%">BRASIL ✦</textPath></text>
-          <text x="90" y="86" font-size="15" letter-spacing="1">2024</text>
+        <g fill="#c3242b" font-family="Courier Prime,monospace" font-weight="700" text-anchor="middle">
+          <text font-size="11" letter-spacing="2.5"><textPath href="#pm-top-pc" startOffset="50%" data-i18n="pc1">ENVIADO DO</textPath></text>
+          <text font-size="11" letter-spacing="2.5" dy="9"><textPath href="#pm-bot-pc" startOffset="50%" data-i18n="pc2">PARA VOCÊ ✦</textPath></text>
+          <text x="90" y="86" font-size="14" letter-spacing="1" data-i18n="pc3">BRASIL</text>
         </g>
       </svg>
+      <a class="to-line" href="https://wa.me/5581983173258" target="_blank" rel="noopener"><small>WhatsApp</small><span data-i18n="ct_phone">(81) 98317-3258</span></a>
+      <a class="to-line" href="mailto:victorhugomsilva9@gmail.com"><small data-i18n="ct_mail2">E-mail</small>victorhugomsilva9@gmail.com</a>
+      <a class="to-line" href="https://www.linkedin.com/in/victormhugo" target="_blank" rel="noopener"><small>LinkedIn</small>/in/victormhugo</a>
+      <a class="to-line" href="curriculo/Curriculo-Victor-Hugo.pdf" download data-href-pt="curriculo/Curriculo-Victor-Hugo.pdf" data-href-en="curriculo/en/Resume-Victor-Hugo.pdf"><small data-i18n="ct_cvl">Currículo</small><span data-i18n="ct_cv">baixar em PDF ↓</span></a>
     </div>
-  </div>
-  <div>
-    <p data-i18n="ab1">Edito vídeos profissionalmente desde 2024. Nesse tempo, trabalhei com marcas, especialistas e infoprodutores de nichos bem diferentes: arquitetura e construção, saúde e nutrição, fitness, carreira e eventos. Cada cliente tem a sua cara, e eu adapto o estilo da edição a ela sem perder a identidade da marca.</p>
-    <p data-i18n="ab2">No dia a dia, faço de tudo um pouco: talking head com legenda e motion, anúncio de tráfego com várias versões de gancho, vídeo de lançamento, aftermovie de evento e vídeo para YouTube, tanto no vertical quanto no horizontal.</p>
-    <p data-i18n="ab3">Na edição, cuido do corte, do ritmo, da cor, dos letterings animados e do sound design. O objetivo é sempre o mesmo: prender a atenção nos primeiros segundos e fazer a mensagem chegar do jeito certo.</p>
-    <div class="skills">
-      <span>Premiere Pro</span><span>After Effects</span><span>Motion design</span><span>Color grading</span><span>Sound design</span><span data-i18n="sk_cap">Legendas animadas</span>
-    </div>
-  </div>
+  </div></div>
 </div></section>
 
-<section class="contact" id="contato"><svg class="postmark pc" viewBox="0 0 360 160" aria-hidden="true">
-      <defs><path id="pm-top-pc" d="M40 80 a50 50 0 0 1 100 0"/><path id="pm-bot-pc" d="M34 80 a56 56 0 0 0 112 0"/></defs>
-      <g fill="none" stroke="#a48bff" stroke-width="2.2" stroke-linecap="round">
-        <circle cx="90" cy="80" r="66"/><circle cx="90" cy="80" r="44"/>
-        <path d="M160 40 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
-        <path d="M160 64 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
-        <path d="M160 88 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
-        <path d="M160 112 q15 -10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
-      </g>
-      <g fill="#a48bff" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle">
-        <text font-size="11" letter-spacing="2.5"><textPath href="#pm-top-pc" startOffset="50%" data-i18n="pc1">ENVIADO DO</textPath></text>
-        <text font-size="11" letter-spacing="2.5" dy="9"><textPath href="#pm-bot-pc" startOffset="50%" data-i18n="pc2">PARA VOCÊ ✦</textPath></text>
-        <text x="90" y="86" font-size="14" letter-spacing="1" data-i18n="pc3">BRASIL</text>
-      </g>
-    </svg><div class="wrap">
-  <svg width="0" height="0" style="position:absolute"><defs><pattern id="hatch2" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 1.5h3" stroke="#2a0b80" stroke-width=".6" opacity=".5"/></pattern></defs></svg>
-  <div class="mini-stamps">
-    <div class="perf mini" style="--rot:-6deg"><svg viewBox="0 0 80 96"><rect x="1" y="1" width="78" height="94" fill="url(#hatch2)" stroke="#2a0b80" stroke-width="2"/><rect x="10" y="14" width="60" height="58" fill="#f1e9d8" stroke="#2a0b80"/><text x="40" y="52" text-anchor="middle" font-family="Instrument Serif,serif" font-size="28" fill="#2a0b80">9:16</text><text x="40" y="10.5" text-anchor="middle" font-family="Instrument Serif,serif" font-size="8.5" letter-spacing="1.5" fill="#2a0b80">REELS</text><text x="40" y="86" text-anchor="middle" font-family="Instrument Serif,serif" font-size="9" letter-spacing="1.5" fill="#2a0b80">VERTICAL</text></svg></div>
-    <div class="perf mini" style="--rot:4deg"><svg viewBox="0 0 80 96"><rect x="1" y="1" width="78" height="94" fill="url(#hatch2)" stroke="#2a0b80" stroke-width="2"/><rect x="10" y="14" width="60" height="58" fill="#f1e9d8" stroke="#2a0b80"/><text x="40" y="52" text-anchor="middle" font-family="Instrument Serif,serif" font-size="28" fill="#2a0b80">16:9</text><text x="40" y="10.5" text-anchor="middle" font-family="Instrument Serif,serif" font-size="8.5" letter-spacing="1.5" fill="#2a0b80">YOUTUBE</text><text x="40" y="86" text-anchor="middle" font-family="Instrument Serif,serif" font-size="9" letter-spacing="1.5" fill="#2a0b80">HORIZONTAL</text></svg></div>
-    <div class="perf mini" style="--rot:-2deg"><svg viewBox="0 0 80 96"><rect x="1" y="1" width="78" height="94" fill="url(#hatch2)" stroke="#2a0b80" stroke-width="2"/><rect x="10" y="14" width="60" height="58" fill="#f1e9d8" stroke="#2a0b80"/><text x="40" y="52" text-anchor="middle" font-family="Instrument Serif,serif" font-size="28" fill="#2a0b80">Ads</text><text x="40" y="10.5" text-anchor="middle" font-family="Instrument Serif,serif" font-size="8.5" letter-spacing="1.5" fill="#2a0b80" data-i18n="ads_t">ANÚNCIOS</text><text x="40" y="86" text-anchor="middle" font-family="Instrument Serif,serif" font-size="9" letter-spacing="1.5" fill="#2a0b80" data-i18n="ads_b">TRÁFEGO</text></svg></div>
-  </div>
-  <h2 data-i18n="h_contact">Bora fazer o <em>próximo</em>?</h2>
-  <p class="lead" style="margin:0 auto 8px" data-i18n="ct_lead">Respondo rápido. Me chama pelo canal que preferir.</p>
-  <p style="color:var(--muted);font-size:14px;margin-top:6px" data-i18n="ct_line">(81) 98317-3258 · victorhugomsilva9@gmail.com</p>
-  <div class="cta">
-    <a class="btn primary" href="https://wa.me/5581983173258" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="btn" href="mailto:victorhugomsilva9@gmail.com" data-i18n="ct_mail">E-mail</a>
-    <a class="btn" href="curriculo/Curriculo-Victor-Hugo.pdf" download data-i18n="ct_cv" data-href-pt="curriculo/Curriculo-Victor-Hugo.pdf" data-href-en="curriculo/en/Resume-Victor-Hugo.pdf">Currículo (PDF)</a>
-  </div>
-</div></section>
-
-<footer>© <span id="y"></span> Zeff · <span data-i18n="foot">Editor de Vídeo</span></footer>
+<footer>© <span id="y"></span> Zeff · <span data-i18n="foot">Editor de Vídeo · enviado de Recife, PE</span></footer>
 
 <div class="modal" id="modal">
   <button class="x" aria-label="Fechar">×</button>
@@ -347,25 +575,35 @@ const TRABALHOS = [
 ];
 const CATS = {todos:"Todos", talking:"Talking head", motion:"Motion", anuncios:"Anúncios", vsl:"VSL e vendas", lancamento:"Lançamentos e eventos", youtube:"YouTube", ia:"Vídeos com IA"};
 const CATS_EN = {todos:"All", talking:"Talking head", motion:"Motion", anuncios:"Ads", vsl:"VSL & sales", lancamento:"Launches & events", youtube:"YouTube", ia:"AI videos"};
+/* texto curto que vai no carimbo de cada cartão */
+const PM = {talking:"TALKING HEAD", motion:"MOTION", anuncios:"ANÚNCIO", vsl:"VSL", lancamento:"LANÇAMENTO", youtube:"YOUTUBE", ia:"FEITO COM IA"};
+const PM_EN = {talking:"TALKING HEAD", motion:"MOTION", anuncios:"PAID AD", vsl:"VSL", lancamento:"LAUNCH", youtube:"YOUTUBE", ia:"MADE WITH AI"};
 
+document.getElementById('nproj').textContent = TRABALHOS.length;
 const grid = document.getElementById('grid');
 const playIcon = '<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>';
-TRABALHOS.forEach(t=>{
+const ROTS = [-1.3, .9, -.6, 1.2, -1, .5, 1.4, -.8];
+TRABALHOS.forEach((t,i)=>{
   const el = document.createElement('article');
   el.className = 'card rv' + (t.wide?' wide':'');
   el.dataset.cat = t.cat;
-  el.innerHTML = `<div class="thumb">
+  el.style.setProperty('--rot', (ROTS[i%ROTS.length]*(t.wide?.35:1))+'deg');
+  el.innerHTML = `<div class="pc"><div class="thumb">
       <img src="capas/${t.id}.jpg" alt="${t.titulo}" loading="lazy">
       <video muted loop playsinline preload="none" data-src="videos/${t.id}.mp4"></video>
       ${t.destaque?'<span class="tag-star perf"><span data-i18n="featured">Destaque</span></span>':''}
-      <span class="dur">${t.dur}</span>
       <span class="play">${playIcon}</span>
     </div>
-    <div class="meta"><h3>${t.titulo}</h3><p>${t.desc}</p></div>`;
+    <div class="meta"><h3>${t.titulo}</h3><p>${t.desc}</p>
+      <svg class="cpm" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ct${t.id}" d="M18 50a32 32 0 0 1 64 0"/><path id="cb${t.id}" d="M15 50a35 35 0 0 0 70 0"/></defs>
+        <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="26"/>
+        <text><textPath class="pmc" href="#ct${t.id}" startOffset="50%">${PM[t.cat]}</textPath></text>
+        <text><textPath href="#cb${t.id}" startOffset="50%">ZEFF ✦ 2026</textPath></text>
+        <text class="pmd" x="50" y="56">${t.dur}</text></svg>
+    </div></div>`;
   el._t = t;
   const v = el.querySelector('video');
-  const hoverable = matchMedia('(hover:hover)').matches;
-  if (hoverable){
+  if (matchMedia('(hover:hover)').matches){
     el.addEventListener('mouseenter',()=>{ if(!v.src) v.src=v.dataset.src; v.play().then(()=>v.classList.add('ready')).catch(()=>{}); });
     el.addEventListener('mouseleave',()=>{ v.pause(); });
   }
@@ -380,19 +618,21 @@ Object.entries(CATS).forEach(([k,nome])=>{
   b.textContent = nome; b.dataset.cat = k; if(k==='todos') b.classList.add('on');
   b.onclick = ()=>{
     filters.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
-    grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide', k!=='todos' && c.dataset.cat!==k));
+    let n=0;
+    grid.querySelectorAll('.card').forEach(c=>{ const h = k!=='todos' && c.dataset.cat!==k; c.classList.toggle('hide', h);
+      c.classList.remove('pop'); if(!h){ c.classList.add('in'); void c.offsetWidth; c.style.setProperty('--k', Math.min(n++,10)); c.classList.add('pop'); } });
   };
   filters.appendChild(b);
 });
 
-// fade ao rolar: vídeos e informações vão aparecendo
-document.querySelectorAll('#trabalhos .head, .about-side, .about > div:last-child p, .skills, .contact .mini-stamps, .contact h2, .contact .lead, .contact .cta').forEach(e=>e.classList.add('rv'));
+// aparecer ao rolar
+document.querySelectorAll('.sec-head, .filters, .about-side, .letter, .tool, .big-env').forEach(e=>e.classList.add('rv'));
 const io = new IntersectionObserver(es=>{
   let n=0;
   es.forEach(e=>{ if(!e.isIntersecting) return;
-    e.target.style.setProperty('--d', (n++*0.09)+'s');
+    e.target.style.setProperty('--d', (n++*0.08)+'s');
     e.target.classList.add('in'); io.unobserve(e.target); });
-},{threshold:.12, rootMargin:'0px 0px -6% 0px'});
+},{threshold:.1, rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 
 const modal = document.getElementById('modal'), player = document.getElementById('player');
@@ -409,26 +649,37 @@ document.getElementById('y').textContent = new Date().getFullYear();
 
 /* ====== Idioma: PT (padrão) | EN ====== */
 const EN_TXT = {
-  nav_work:"Work", nav_about:"About", nav_cv:"Résumé", nav_contact:"Contact",
+  nav_work:"Work", nav_about:"About", nav_tools:"Tools", nav_cv:"Résumé", nav_contact:"Contact",
+  label:"Mail · Recife → you",
   h1:"Editing that <em>hooks</em> in the first second.",
   lead:"Hi! I'm Victor Hugo, a video editor! I make Reels, paid social ads, launches, event videos and YouTube content, with great pacing, motion graphics and a cinematic finish.",
-  btn_work:"See my work ↓", btn_talk:"Get in touch", btn_cv:"Download résumé ↓",
-  st1:"featured projects", st2:"Reels, ads and YouTube", st3:"lettering, captions and color",
+  btn_work:"See my work ↓", btn_talk:"Get in touch", btn_cv:"Résumé ↓",
+  st1:"projects in the portfolio", st2:"Reels, ads and YouTube", st3:"lettering, captions and color",
+  via:"AIR MAIL", to:"To", to_v:"you, who need videos that hook", from:"From", from_v:"Victor Hugo · Recife, Brazil",
   ring:"ZEFF ✦ VIDEO EDITOR ✦ CUTS ✦ COLOR ✦ MOTION ✦ SOUND ✦ PORTFOLIO ✦",
   post:"ZEFF POST OFFICE", frames:"FRAMES", persec:"PER SEC",
   pm1:"EDIT", pm2:"PORTFOLIO ✦ 2026", pm3:"DELIVERED",
   avail:"Available<b>for new projects</b>",
-  h_work:"Work", h_about:"About me", since:"SINCE", editing:"EDITING", pro:"PROFESSIONAL",
+  h_work:"Work", sub_work:"A postcard for each project. Hover to preview, click to watch with sound.",
+  h_about:"About me", sub_about:"A cover letter, the old-fashioned way.",
+  fs_top:"VICTOR HUGO", fs_bot:"EDITING SINCE 2024", br:"BRAZIL ✦",
+  tg_ads:"Ads", tg_launch:"Launches", tg_events:"Events", tg_ai:"AI videos",
+  date:"Recife, Brazil · 2026", hi:"Hi there!",
   ab1:"I've been editing videos professionally since 2024. In that time, I've worked with brands, experts and digital creators across very different niches: architecture and construction, health and nutrition, fitness, careers and events. Every client has its own look, and I adapt my editing style to it without losing the brand's identity.",
   ab2:"Day to day, I do a bit of everything: talking heads with captions and motion graphics, paid social ads with multiple hook variations, launch videos, event aftermovies and YouTube videos, both vertical and horizontal.",
   ab3:"In the edit, I take care of cutting, pacing, color, animated lettering and sound design. The goal is always the same: grab attention in the first seconds and get the message across the right way.",
-  sk_cap:"Animated captions",
-  fs_top:"VICTOR HUGO", fs_bot:"EDITING SINCE 2024",
-  pc1:"SENT FROM", pc2:"TO YOU ✦", pc3:"BRAZIL", ads_t:"PAID", ads_b:"SOCIAL",
+  sign:"aka Zeff · video editor",
+  h_tools:"Tools", sub_tools:"The stamp collection I use every day, and what I do with each one.",
+  t1e:"editing", t1a:"Cutting and pacing", t1b:"Color and audio", t1c:"Captions",
+  t2a:"Animated lettering", t2b:"Motion design", t2c:"Transitions",
+  t3e:"image", t3a:"Image retouching", t3b:"Graphic elements",
+  t4e:"design", t4a:"Quick graphics", t4b:"Support materials",
+  t5s:"Claude · AI", t5e:"speed", t5a:"Transcripts and captions", t5b:"Repetitive tasks", t5c:"AI-made videos",
   h_contact:"Let's make the <em>next</em> one.",
   ct_lead:"I reply fast. Reach me on whichever channel you prefer.",
-  ct_line:"+55 81 98317-3258 · victorhugomsilva9@gmail.com",
-  ct_mail:"Email", ct_cv:"Résumé (PDF)", foot:"Video Editor", featured:"Featured"
+  ct_phone:"+55 81 98317-3258", ct_mail:"Email", ct_mail2:"Email", ct_cvl:"Résumé", ct_cv:"download PDF ↓",
+  pc1:"SENT FROM", pc2:"TO YOU ✦", pc3:"BRAZIL",
+  foot:"Video Editor · sent from Recife, Brazil", tape:"REELS ✦ PAID ADS ✦ VSL ✦ LAUNCHES ✦ EVENTS ✦ YOUTUBE ✦ MOTION ✦ CAPTIONS ✦ COLOR ✦ SOUND DESIGN ✦ AI VIDEOS ✦", featured:"Featured"
 };
 const PT_TXT = {};
 document.querySelectorAll('[data-i18n]').forEach(e=>{ PT_TXT[e.dataset.i18n] = e.innerHTML; });
@@ -438,7 +689,11 @@ function setLang(l, salvar){
   const D = l==='en' ? EN_TXT : PT_TXT;
   document.querySelectorAll('[data-i18n]').forEach(e=>{ const v = D[e.dataset.i18n]; if(v!=null) e.innerHTML = v; });
   document.querySelectorAll('[data-href-en]').forEach(a=>{ a.href = l==='en' ? a.dataset.hrefEn : a.dataset.hrefPt; });
-  grid.querySelectorAll('.card').forEach(c=>{ const t=c._t; c.querySelector('h3').textContent = l==='en'?(t.tituloEn||t.titulo):t.titulo; c.querySelector('.meta p').textContent = l==='en'?(t.descEn||t.desc):t.desc; c.querySelector('img').alt = c.querySelector('h3').textContent; });
+  grid.querySelectorAll('.card').forEach(c=>{ const t=c._t;
+    c.querySelector('h3').textContent = l==='en'?(t.tituloEn||t.titulo):t.titulo;
+    c.querySelector('.meta p').textContent = l==='en'?(t.descEn||t.desc):t.desc;
+    c.querySelector('img').alt = c.querySelector('h3').textContent;
+    c.querySelector('.pmc').textContent = (l==='en'?PM_EN:PM)[t.cat]; });
   filters.querySelectorAll('button').forEach(b=>{ b.textContent = (l==='en'?CATS_EN:CATS)[b.dataset.cat]; });
   document.documentElement.lang = l==='en' ? 'en' : 'pt-BR';
   document.title = l==='en' ? 'Zeff · Video Editor' : 'Zeff · Editor de Vídeo';
@@ -460,6 +715,43 @@ document.querySelectorAll('.lang button').forEach(b=> b.onclick = ()=>{
   if (bt) { bt.click(); setTimeout(()=>document.getElementById('trabalhos').scrollIntoView(), 300); }
 })();
 
+/* ================= ANIMAÇÕES ================= */
+const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// título palavra por palavra
+(function(){
+  const h1=document.querySelector('h1'); let i=0;
+  const walk=n=>[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){ const f=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(t=>{ if(!t) return;
+        if(/^\s+$/.test(t)){ f.appendChild(document.createTextNode(t)); return; }
+        const w=document.createElement('span'); w.className='w'; const sp=document.createElement('span');
+        sp.textContent=t; sp.style.setProperty('--i',i++); w.appendChild(sp); f.appendChild(w); });
+      c.replaceWith(f);
+    } else walk(c);
+  });
+  if(!REDUZ) walk(h1);
+})();
+// índices para escalonar
+document.querySelectorAll('.tags span').forEach((e,j)=>e.style.setProperty('--j',j));
+document.querySelectorAll('.tool').forEach(t=>t.querySelectorAll('li').forEach((e,j)=>e.style.setProperty('--j',j)));
+document.querySelectorAll('.to-line').forEach((e,j)=>e.style.setProperty('--j',j));
+if(REDUZ) document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+// barra de progresso
+const prog=document.getElementById('prog'); let tick=false;
+addEventListener('scroll',()=>{ if(tick) return; tick=true; requestAnimationFrame(()=>{ const m=document.documentElement.scrollHeight-innerHeight; prog.style.scale=(m>0?scrollY/m:0)+' 1'; tick=false; }); },{passive:true});
+if(matchMedia('(hover:hover)').matches && !REDUZ){
+  // envelope acompanha o mouse
+  const art=document.querySelector('.art'), hd=document.querySelector('header');
+  hd.addEventListener('mousemove',e=>{ const r=hd.getBoundingClientRect(); art.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*2); art.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*2); });
+  hd.addEventListener('mouseleave',()=>{ art.style.setProperty('--px',0); art.style.setProperty('--py',0); });
+  // cartões inclinam em 3D com brilho
+  grid.querySelectorAll('.card').forEach(c=>{ const pc=c.querySelector('.pc');
+    c.addEventListener('mousemove',e=>{ const r=pc.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      pc.style.setProperty('--ry',((x-.5)*10)+'deg'); pc.style.setProperty('--rx',((.5-y)*8)+'deg');
+      pc.style.setProperty('--mx',(x*100)+'%'); pc.style.setProperty('--my',(y*100)+'%'); });
+    c.addEventListener('mouseleave',()=>{ pc.style.setProperty('--rx','0deg'); pc.style.setProperty('--ry','0deg'); });
+  });
+}
 </script>
 </body>
 </html>
