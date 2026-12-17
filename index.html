@@ -183,7 +183,7 @@
     <a href="curriculo/Curriculo-Victor-Hugo.pdf" class="btn" download data-i18n="btn_cv" data-href-pt="curriculo/Curriculo-Victor-Hugo.pdf" data-href-en="curriculo/en/Resume-Victor-Hugo.pdf">Baixar currículo ↓</a>
   </div>
   <div class="stats">
-    <div><b>15</b><span data-i18n="st1">projetos em destaque</span></div>
+    <div><b>21</b><span data-i18n="st1">projetos em destaque</span></div>
     <div><b>9:16 · 16:9</b><span data-i18n="st2">Reels, anúncios e YouTube</span></div>
     <div><b>Motion</b><span data-i18n="st3">letterings, legendas e cor</span></div>
   </div>
@@ -329,6 +329,8 @@ const TRABALHOS = [
   {id:14, titulo:"VSL · Mentoria empresarial",      desc:"Vídeo de vendas com letterings e inserts", tituloEn:"VSL · Business mentoring", descEn:"Sales video with lettering and inserts", cat:"vsl", dur:"5:59", destaque:true},
   {id:15, titulo:"Chamada · Aula ao vivo",          desc:"Convite para evento ao vivo de mentoria",  tituloEn:"Call · Live class", descEn:"Invitation to a live mentoring event", cat:"vsl", dur:"0:19"},
   {id:1,  titulo:"Posicione-se",                    desc:"Talking head com letterings e inserts",    tituloEn:"Posicione-se", descEn:"Talking head with lettering and inserts", cat:"talking",  dur:"1:09"},
+  {id:21, titulo:"Maciel Engenharia · Financiamento", desc:"Vídeo feito 100% com IA: voz e motion 2D", tituloEn:"Maciel Engenharia · Home financing", descEn:"100% AI-made video: AI voice and 2D motion", cat:"ia", dur:"1:03", destaque:true},
+  {id:17, titulo:"Natalia Beauty · Corte de podcast", desc:"Corte vertical com legenda e inserts",     tituloEn:"Natalia Beauty · Podcast clip", descEn:"Vertical clip with captions and inserts", cat:"talking", dur:"0:30"},
   {id:7,  titulo:"Mãe Nutrida · Manifesto",         desc:"Vídeo de marca em 16:9",                   tituloEn:"Mãe Nutrida · Manifesto", descEn:"16:9 brand video", cat:"lancamento", dur:"1:53", destaque:true, wide:true},
   {id:5,  titulo:"MN Clinic · Lançamento",          desc:"Lançamento de software com motion",        tituloEn:"MN Clinic · Launch", descEn:"Software launch with motion graphics", cat:"motion",   dur:"1:10"},
   {id:3,  titulo:"ORBE · As sócias",                desc:"Entrevista com títulos animados",          tituloEn:"ORBE · The founders", descEn:"Interview with animated titles", cat:"talking",  dur:"2:09"},
@@ -338,9 +340,13 @@ const TRABALHOS = [
   {id:6,  titulo:"Mãe Nutrida · Trailer do evento", desc:"Contagem e chamada para o evento",         tituloEn:"Mãe Nutrida · Event trailer", descEn:"Countdown and call to the event", cat:"lancamento", dur:"0:36"},
   {id:10, titulo:"Mãe Nutrida · Ingressos",         desc:"Anúncio de venda de ingressos",            tituloEn:"Mãe Nutrida · Tickets", descEn:"Ticket sales ad", cat:"anuncios", dur:"1:11"},
   {id:11, titulo:"Bunker · Anúncio",                desc:"Anúncio sem rosto, só texto e motion",     tituloEn:"Bunker · Ad", descEn:"Faceless ad, text and motion only", cat:"anuncios", dur:"0:36"},
+  {id:19, titulo:"Tipografia Jurídica",             desc:"Talking head com prints e imagens de arquivo", tituloEn:"Tipografia Jurídica", descEn:"Talking head with screenshots and archive footage", cat:"talking", dur:"3:03"},
+  {id:20, titulo:"Flopi · Bonda é muito mais que uma história de amor", desc:"Vídeo para YouTube com animação em recorte", tituloEn:"Flopi · Bonda is much more than a love story", descEn:"YouTube video with cut-out animation", cat:"youtube", dur:"2:54", wide:true},
+  {id:16, titulo:"Comidas pra Receber · Anúncio",   desc:"Anúncio de curso de culinária",            tituloEn:"Comidas pra Receber · Ad", descEn:"Cooking course ad", cat:"anuncios", dur:"0:51"},
+  {id:18, titulo:"Pacho · Anúncio fitness",         desc:"Anúncio sem rosto, com texto cinético",    tituloEn:"Pacho · Fitness ad", descEn:"Faceless ad with kinetic typography", cat:"anuncios", dur:"1:30"},
 ];
-const CATS = {todos:"Todos", talking:"Talking head", motion:"Motion", anuncios:"Anúncios", vsl:"VSL e vendas", lancamento:"Lançamentos e eventos", youtube:"YouTube"};
-const CATS_EN = {todos:"All", talking:"Talking head", motion:"Motion", anuncios:"Ads", vsl:"VSL & sales", lancamento:"Launches & events", youtube:"YouTube"};
+const CATS = {todos:"Todos", talking:"Talking head", motion:"Motion", anuncios:"Anúncios", vsl:"VSL e vendas", lancamento:"Lançamentos e eventos", youtube:"YouTube", ia:"Vídeos com IA"};
+const CATS_EN = {todos:"All", talking:"Talking head", motion:"Motion", anuncios:"Ads", vsl:"VSL & sales", lancamento:"Launches & events", youtube:"YouTube", ia:"AI videos"};
 
 const grid = document.getElementById('grid');
 const playIcon = '<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>';
